@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jackdinealkim.github.io/trip-bridge/sitemap.xml

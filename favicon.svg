@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="TRIP BRIDGE">
+  <rect width="64" height="64" rx="7" fill="#0F172A"/>
+  <path d="M13 43h38" stroke="#FFFFFF" stroke-width="5" stroke-linecap="square"/>
+  <path d="M20 43V31a12 12 0 0 1 24 0v12" fill="none" stroke="#7DD3FC" stroke-width="5"/>
+</svg>
