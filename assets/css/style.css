@@ -196,8 +196,8 @@ table { border-collapse: collapse; }
 .hero__media::after {
   content: ""; position: absolute; inset: 0;
   background:
-    linear-gradient(180deg, rgba(15,23,42,.62) 0%, rgba(15,23,42,.18) 32%, rgba(15,23,42,.72) 100%),
-    linear-gradient(90deg, rgba(15,23,42,.56) 0%, rgba(15,23,42,.12) 62%, rgba(15,23,42,.02) 100%);
+    linear-gradient(180deg, rgba(15,23,42,.52) 0%, rgba(15,23,42,.08) 34%, rgba(15,23,42,.42) 78%, rgba(15,23,42,.62) 100%),
+    radial-gradient(115% 85% at 8% 100%, rgba(15,23,42,.72) 0%, rgba(15,23,42,.26) 46%, rgba(15,23,42,0) 74%);
 }
 .hero__inner {
   position: relative; z-index: 2;
@@ -211,7 +211,9 @@ table { border-collapse: collapse; }
   font-size: clamp(2.25rem, 5.4vw, 4.2rem);
   font-weight: 800; line-height: 1.05; letter-spacing: -0.045em;
   text-wrap: balance;
+  text-shadow: 0 1px 2px rgba(15,23,42,.25), 0 12px 36px rgba(15,23,42,.28);
 }
+.hero .eyebrow, .hero__sub { text-shadow: 0 1px 2px rgba(15,23,42,.3), 0 8px 24px rgba(15,23,42,.25); }
 .hero__title em { font-style: normal; color: #7DD3FC; }
 .hero__sub {
   margin-top: 22px; max-width: 56ch; color: rgba(255,255,255,.86);
