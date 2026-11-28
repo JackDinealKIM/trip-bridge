@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>TRIP BRIDGE 블로그</title>
+    <link>https://jackdinealkim.github.io/trip-bridge/blog/</link>
+    <description>4인 가족·부모님 동반 여행의 일정과 예상 비용표</description>
+    <language>ko-KR</language>
+    <lastBuildDate>Sat, 28 Nov 2026 09:00:00 +0000</lastBuildDate>
+    <atom:link href="https://jackdinealkim.github.io/trip-bridge/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>나트랑 3박 4일 4인 가족·부모님 코스 &amp; 예상 비용표</title>
+      <link>https://jackdinealkim.github.io/trip-bridge/posts/2026-11-28-nhatrang-3n4d-family.html</link>
+      <guid isPermaLink="true">https://jackdinealkim.github.io/trip-bridge/posts/2026-11-28-nhatrang-3n4d-family.html</guid>
+      <pubDate>Sat, 28 Nov 2026 09:00:00 +0000</pubDate>
+      <category>동남아</category>
+      <description>인천 출발부터 귀국까지 나트랑 3박 4일 시간대별 동선. 빈원더스와 머드온천을 하루씩 나누고, 4인 예상 비용 368만원을 항목별로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>후쿠오카 2박 3일 부모님 동반 온천·먹방 코스 &amp; 4인 예산</title>
+      <link>https://jackdinealkim.github.io/trip-bridge/posts/2026-11-28-fukuoka-2n3d-parents.html</link>
+      <guid isPermaLink="true">https://jackdinealkim.github.io/trip-bridge/posts/2026-11-28-fukuoka-2n3d-parents.html</guid>
+      <pubDate>Sat, 28 Nov 2026 09:00:00 +0000</pubDate>
+      <category>해외</category>
+      <description>인천에서 1시간 20분, 유후인 료칸 1박과 벳부 지옥온천, 하카타 먹방까지. 부모님과 다녀오는 후쿠오카 2박 3일 시간대별 동선과 4인 예산 347만원을 정리했습니다.</description>
+    </item>
+  </channel>
+</rss>

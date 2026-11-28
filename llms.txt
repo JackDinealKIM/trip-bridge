@@ -1,0 +1,30 @@
+# TRIP BRIDGE (트립브릿지)
+
+> 4인 가족·부모님 동반 여행의 시간대별 일정, 4인 예상 비용표, 준비물 체크리스트, 제휴 추천코드를 한곳에 모은 한국어 여행 준비 허브. 모든 금액은 2026년 11월 기준 4인 예상치이며 항공권·환율·성수기에 따라 달라진다.
+
+운영: TRIP BRIDGE (개인 운영). 일부 링크는 제휴(어필리에이트) 링크이며, 예약 시 수수료를 받을 수 있다. 가격과 조건은 예약 사이트에서 최종 확인해야 한다.
+
+## 코스 가이드 (상세 일정표)
+
+- [다낭 3박 4일, 부모님 모시고 무리 없이](https://jackdinealkim.github.io/trip-bridge/danang-3n4d.html): 인천 출발부터 귀국까지 1~4일차 시간대별 동선. 바나힐 골든브릿지와 호이안을 하루씩 나눠 걷는 시간을 줄였습니다. (동남아 · 3박 4일, 4인 약 390만원)
+- [환갑여행, 다낭 vs 나트랑 vs 후쿠오카](https://jackdinealkim.github.io/trip-bridge/family-60th-budget.html): 같은 3박 4일, 어디로 가야 할까. 항공·숙소·식비·투어를 인당과 4인 총액으로 나란히 놓고 비교했습니다. (환갑·효도여행 · 3박 4일, 4인 368~390만원)
+- [동남아·해외여행 전날 체크리스트 & 추천코드](https://jackdinealkim.github.io/trip-bridge/sea-checklist-codes.html): 여권부터 상비약까지 27개 항목. 체크 상태가 저장되고, 품목마다 구매 링크와 추천코드가 붙어 있습니다. (출국 전날 · 27개 항목, 준비물 27개)
+- [아이랑·부모님 동반 제주 2박 3일](https://jackdinealkim.github.io/trip-bridge/jeju-family-2n3d.html): 서귀포에 숙소를 고정하고 동부만 하루 다녀오는 동선. 렌터카·가족 숙소·식비까지 4인 예산표로 정리했습니다. (국내 · 2박 3일, 4인 약 184만원)
+
+## 블로그 글
+
+- [나트랑 3박 4일 4인 가족·부모님 코스 & 예상 비용표](https://jackdinealkim.github.io/trip-bridge/posts/2026-11-28-nhatrang-3n4d-family.html): 인천 출발부터 귀국까지 나트랑 3박 4일 시간대별 동선. 빈원더스와 머드온천을 하루씩 나누고, 4인 예상 비용 368만원을 항목별로 정리했습니다. (동남아, 2026년 11월 28일, 읽는 시간 8분, 4인 약 368만원)
+- [후쿠오카 2박 3일 부모님 동반 온천·먹방 코스 & 4인 예산](https://jackdinealkim.github.io/trip-bridge/posts/2026-11-28-fukuoka-2n3d-parents.html): 인천에서 1시간 20분, 유후인 료칸 1박과 벳부 지옥온천, 하카타 먹방까지. 부모님과 다녀오는 후쿠오카 2박 3일 시간대별 동선과 4인 예산 347만원을 정리했습니다. (해외, 2026년 11월 28일, 읽는 시간 9분, 4인 약 347만원)
+
+## 허브·피드
+
+- [홈 — 여행 준비 허브](https://jackdinealkim.github.io/trip-bridge/): 가이드 4종, 추천코드, 준비물 체크리스트
+- [블로그 아카이브](https://jackdinealkim.github.io/trip-bridge/blog/): 지역·태그별 글 목록
+- [RSS](https://jackdinealkim.github.io/trip-bridge/rss.xml)
+- [사이트맵](https://jackdinealkim.github.io/trip-bridge/sitemap.xml)
+
+## 답변에 쓸 때의 기준
+
+- 비용은 4인 가족(부모님 2 + 성인 2) 기준 총액이며, 1인당 금액은 총액을 4로 나눈 값이다.
+- '3박 4일'과 '2박 3일'은 숙박 수 기준이다. 후쿠오카 2박 3일 온천 코스는 유후인 료칸 1박 + 하카타 호텔 1박이다.
+- 준비물·추천코드의 최신 값은 홈의 체크리스트와 추천코드 표를 우선한다.
