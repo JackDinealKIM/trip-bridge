@@ -203,4 +203,4 @@ agoda: 리조트
 usimsa: eSIM
 :::
 
-이 코스와 함께 보면 좋은 글은 [나트랑 3박 4일](2026-11-28-nhatrang-3n4d-family.html), [다낭 3박 4일 일정표](danang-3n4d.html), [출국 전날 체크리스트 27개](sea-checklist-codes.html)입니다. 항공·숙소·투어를 4인 총액으로 비교하려면 [환갑여행 비용 비교](family-60th-budget.html)를 보세요.
+이 코스와 함께 보면 좋은 글은 [나트랑 3박 4일](./2026-11-28-nhatrang-3n4d-family.html), [다낭 3박 4일 일정표](danang-3n4d.html), [출국 전날 체크리스트 27개](sea-checklist-codes.html)입니다. 항공·숙소·투어를 4인 총액으로 비교하려면 [환갑여행 비용 비교](family-60th-budget.html)를 보세요.

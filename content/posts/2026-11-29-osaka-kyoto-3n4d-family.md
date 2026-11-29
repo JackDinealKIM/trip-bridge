@@ -189,4 +189,4 @@ agoda: 호텔
 usimsa: eSIM
 :::
 
-이 코스와 함께 보면 좋은 글은 [후쿠오카 2박 3일 온천 코스](2026-11-28-fukuoka-2n3d-parents.html), [다낭 3박 4일 일정표](danang-3n4d.html), [출국 전날 체크리스트 27개](sea-checklist-codes.html)입니다.
+이 코스와 함께 보면 좋은 글은 [후쿠오카 2박 3일 온천 코스](./2026-11-28-fukuoka-2n3d-parents.html), [다낭 3박 4일 일정표](danang-3n4d.html), [출국 전날 체크리스트 27개](sea-checklist-codes.html)입니다.

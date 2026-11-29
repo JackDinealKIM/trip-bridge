@@ -156,4 +156,4 @@ klook: 입장권
 agoda: 호텔
 :::
 
-이 코스와 함께 보면 좋은 글은 [제주 2박 3일 코스](jeju-family-2n3d.html), [환갑여행 비용 비교](family-60th-budget.html), 그리고 겨울에 해외로 나갈 계획이면 [푸꾸옥 3박 4일](2026-11-29-phuquoc-3n4d-family.html)입니다.
+이 코스와 함께 보면 좋은 글은 [제주 2박 3일 코스](jeju-family-2n3d.html), [환갑여행 비용 비교](family-60th-budget.html), 그리고 겨울에 해외로 나갈 계획이면 [푸꾸옥 3박 4일](./2026-11-29-phuquoc-3n4d-family.html)입니다.
