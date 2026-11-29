@@ -1055,12 +1055,17 @@ def blog_page(posts: list[dict]) -> str:
 
     page_head = head(
         base=base,
-        title="여행 준비 노트 — 나트랑·후쿠오카·다낭 일정과 비용 | TRIP BRIDGE",
-        description="4인 가족·부모님 동반 여행의 시간대별 일정과 4인 예상 비용표를 정리한 블로그. 나트랑 3박 4일, 후쿠오카 2박 3일 온천 코스부터 준비물 체크리스트까지.",
+        title=f"여행 준비 노트 — 4인 가족 여행 일정·비용표 {len(posts)}편 | TRIP BRIDGE",
+        description=(
+            "국내·동남아·해외 4인 가족 여행의 시간대별 일정과 예상 비용표를 정리한 블로그 "
+            f"{len(posts)}편. 최신 글: {posts[0]['title']}, {posts[1]['title'] if len(posts) > 1 else ''}"
+            "."
+        ),
         canonical=url_abs("blog/"),
-        og_image=url_abs("assets/images/og-nhatrang.jpg"),
+        og_image=url_abs(posts[0].get("og_image", posts[0]["image"])),
         og_type="website",
-        keywords=["여행 블로그", "나트랑 3박4일", "후쿠오카 2박3일", "부모님 여행", "4인 가족 여행 경비"],
+        keywords=["여행 블로그", "4인 가족 여행", "부모님 동반 여행", "여행 예상 비용표"]
+        + (posts[0].get("keywords") or ["여행 일정"])[:3],
         jsonld_blocks=[blog_ld, collection_ld, crumb_ld],
     )
 
