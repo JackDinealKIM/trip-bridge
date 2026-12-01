@@ -8,9 +8,27 @@
   </url>
   <url>
     <loc>https://jackdinealkim.github.io/trip-bridge/blog/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://jackdinealkim.github.io/trip-bridge/posts/2026-12-01-yeosu-suncheon-1n2d-family.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jackdinealkim.github.io/trip-bridge/posts/2026-12-01-hongkong-macau-3n4d-family.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jackdinealkim.github.io/trip-bridge/posts/2026-12-01-boracay-3n4d-family.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jackdinealkim.github.io/trip-bridge/posts/2026-11-30-taipei-3n4d-family.html</loc>
