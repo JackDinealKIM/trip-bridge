@@ -37,7 +37,14 @@
 
 /* ---------- Reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  /* 마지막 안전장치: 실제 레이아웃은 아래 규칙들로 폭을 넘기지 않게 고쳤고,
+     이 줄은 앞으로 발행되는 글에서도 좌우로 페이지가 통째로 밀리지 않게 막는 용도다.
+     (hidden과 달리 스크롤 컨테이너를 만들지 않아 position: sticky를 깨지 않는다) */
+  overflow-x: clip;
+}
 body {
   margin: 0;
   background: var(--paper);
@@ -51,7 +58,7 @@ body {
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: clip;
+  max-width: 100%;
 }
 img { display: block; max-width: 100%; height: auto; }
 [id] { scroll-margin-top: 84px; }
@@ -230,14 +237,15 @@ table { border-collapse: collapse; }
 /* ---------- Ticker ---------- */
 .ticker { border-bottom: 1px solid var(--line); background: var(--paper); }
 .ticker__inner {
-  display: flex; align-items: center; gap: 20px; padding: 16px 0;
-  font-size: 13px; color: var(--muted); overflow: hidden;
+  display: flex; align-items: center; gap: 10px 20px; padding-top: 14px; padding-bottom: 14px;
+  font-size: 13px; color: var(--muted);
+  flex-wrap: wrap;
 }
 .ticker__label {
   flex: 0 0 auto; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase;
   color: var(--ocean); font-weight: 650;
 }
-.ticker__list { display: flex; flex-wrap: wrap; gap: 6px 22px; min-width: 0; }
+.ticker__list { display: flex; flex-wrap: wrap; gap: 6px 22px; min-width: 0; flex: 1 1 auto; }
 .ticker__list a { color: var(--ink-2); font-weight: 550; border-bottom: 1px solid transparent; }
 .ticker__list a:hover { border-bottom-color: var(--ocean); color: var(--ocean-deep); }
 
@@ -455,8 +463,14 @@ table { border-collapse: collapse; }
 .tip p + p { margin-top: 6px; }
 
 /* Table */
-.table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-wrap {
+  width: 100%; max-width: 100%; overflow-x: auto; overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  /* 표를 옆으로 밀 때 페이지 전체가 따라 움직이지 않게 체인을 끊는다 */
+  overscroll-behavior-x: contain; overscroll-behavior-y: auto;
+}
 .table { width: 100%; min-width: 0; font-size: 14.5px; }
+.table td, .table th { overflow-wrap: anywhere; }
 .table caption { text-align: left; font-size: 12px; color: var(--muted); padding: 10px 0 12px; caption-side: bottom; line-height: 1.6; }
 .table th, .table td { padding: 13px 12px; border-bottom: 1px solid var(--line); }
 .table thead th { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 650; text-align: right; border-bottom: 1px solid var(--line-strong); vertical-align: bottom; }
@@ -625,7 +639,7 @@ table { border-collapse: collapse; }
   .related-grid { grid-template-columns: 1fr; }
   .aside { grid-template-columns: 1fr; }
   .summary-strip { grid-template-columns: 1fr 1fr; }
-  .ticker__inner { display: block; padding: 14px 0; }
+  .ticker__inner { display: block; padding-top: 14px; padding-bottom: 14px; }
   .ticker__label { display: block; margin-bottom: 7px; }
   .ticker__list { display: grid; gap: 3px; }
   .ticker__list a { white-space: normal; }
@@ -659,4 +673,18 @@ table { border-collapse: collapse; }
   .summary-cell { padding: 16px 14px 16px 0; }
   .summary-cell + .summary-cell { padding-left: 14px; }
   .day__head { flex-direction: column; align-items: flex-start; gap: 4px; }
+}
+
+/* ==========================================================================
+   Mobile width guard
+   모바일에서 페이지 폭을 밀어낼 수 있는 요소들을 실제 레이아웃으로 막는다.
+   (max-width와 min-width: 0만 쓰고 잘라내기(clip/hidden)에는 기대지 않는다)
+   ========================================================================== */
+@media (max-width: 720px) {
+  .card, .post-card, .guide-mini, .cmp-card, .with-aside > *, .section-head > *,
+  .day__head > *, .filters > *, .blog-toolbar > *, .check-item > * { min-width: 0; }
+  .summary-cell, .slot > * { min-width: 0; }
+  img, picture, video, iframe, canvas, svg { max-width: 100%; }
+  .code-value, .code-row code, .meta-line { overflow-wrap: anywhere; }
+  .btn { max-width: 100%; }
 }

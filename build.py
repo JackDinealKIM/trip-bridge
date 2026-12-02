@@ -1098,7 +1098,10 @@ def blog_page(posts: list[dict]) -> str:
     <div class="container">
       <div class="blog-toolbar">
         <div class="tabs" role="tablist" aria-label="지역">{tabs}</div>
-        <div class="filters__chips" role="group" aria-label="태그">{chips}</div>
+        <div class="filters__chips" id="blog-tags" role="group" aria-label="태그" data-blog-chips data-collapsed="true">{chips}</div>
+        <button class="chips-toggle" type="button" data-chips-toggle aria-expanded="false" aria-controls="blog-tags">
+          <span>태그 {len(all_tags)}개 모두 보기</span>
+        </button>
       </div>
       <div class="filter-status">
         <div data-blog-status aria-live="polite"><span><strong>{len(posts)}</strong>개의 글</span></div>

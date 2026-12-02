@@ -51,7 +51,25 @@
   var status = $('[data-blog-status]');
   var reset = $('[data-blog-reset]');
   var empty = $('[data-blog-empty]');
+  var chipsBox = $('[data-blog-chips]');
+  var chipsToggle = $('[data-chips-toggle]');
   var state = { cat: 'all', tag: null };
+
+  function setChipsOpen(open) {
+    if (!chipsBox || !chipsToggle) return;
+    chipsBox.setAttribute('data-collapsed', open ? 'false' : 'true');
+    chipsToggle.setAttribute('aria-expanded', String(open));
+    var label = chipsToggle.querySelector('span');
+    if (label) {
+      label.textContent = open ? '태그 접기' : '태그 ' + chips.length + '개 모두 보기';
+    }
+  }
+
+  if (chipsToggle) {
+    chipsToggle.addEventListener('click', function () {
+      setChipsOpen(chipsBox.getAttribute('data-collapsed') === 'true');
+    });
+  }
 
   function apply() {
     var shown = 0;
@@ -112,6 +130,7 @@
       state.cat = hash;
     } else if (chips.some(function (c) { return c.getAttribute('data-tag') === hash; })) {
       state.tag = hash;
+      setChipsOpen(true);
     }
   }
 
