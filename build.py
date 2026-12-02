@@ -613,7 +613,7 @@ def footer(base: str) -> str:
         <a href="{base}rss.xml">RSS</a>
       </nav>
     </div>
-    <p class="footer-disclaimer">일부 링크는 제휴(어필리에이트) 활동의 일환으로 수수료를 제공받을 수 있습니다. 표시된 비용은 2026년 11월 기준 4인 가족 예상치이며, 항공권·환율·성수기에 따라 달라질 수 있습니다.</p>
+    <p class="footer-disclaimer">일부 링크는 제휴(어필리에이트) 활동의 일환으로 수수료를 제공받을 수 있습니다. 표시된 비용은 각 글 작성 시점 기준 4인 가족 예상치이며, 항공권·환율·성수기에 따라 달라질 수 있습니다.</p>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> TRIP BRIDGE. All rights reserved.</span>
       <span>트립브릿지 · 여행 준비 허브</span>
@@ -919,7 +919,7 @@ def post_page(post: dict, posts: list[dict], affiliates: dict, codes: list) -> s
         {AD_SLOT}
         {faq_html}
         <footer class="post-foot">
-          <p class="small muted">이 글의 비용은 2026년 11월 검색 기준 4인 예상치입니다. 항공권·환율·성수기에 따라 달라질 수 있으며, 예약 전 최종 금액을 확인하세요.</p>
+          <p class="small muted">이 글의 비용은 작성 시점 검색 기준 4인 예상치입니다. 항공권·환율·성수기에 따라 달라질 수 있으며, 예약 전 최종 금액을 확인하세요.</p>
           <p class="small muted">© TRIP BRIDGE · 이 글은 제휴 링크를 포함하며, 예약 시 수수료를 받을 수 있습니다.</p>
         </footer>
       </article>
@@ -1085,7 +1085,7 @@ def blog_page(posts: list[dict]) -> str:
       </nav>
       <p class="eyebrow">Blog · 여행 준비 노트</p>
       <h1>가는 곳보다, <em>어떤 순서로</em> 가는지</h1>
-      <p class="lede">부모님과 아이를 모시는 여행의 시간대별 동선과 4인 예상 비용표를 씁니다. 모든 금액은 2026년 11월 기준, 4인 가족 예상치입니다.</p>
+      <p class="lede">부모님과 아이를 모시는 여행의 시간대별 동선과 4인 예상 비용표를 씁니다. 모든 금액은 글 작성 시점 기준, 4인 가족 예상치입니다.</p>
       <div class="blog-stats">
         <span><b>{len(posts)}</b>편의 글</span>
         <span><b>{len([c for c in counts.values() if c])}</b>개 지역</span>
@@ -1264,7 +1264,7 @@ def llms_txt(posts: list[dict]) -> str:
     lines = [
         "# TRIP BRIDGE (트립브릿지)",
         "",
-        "> 4인 가족·부모님 동반 여행의 시간대별 일정, 4인 예상 비용표, 준비물 체크리스트, 제휴 추천코드를 한곳에 모은 한국어 여행 준비 허브. 모든 금액은 2026년 11월 기준 4인 예상치이며 항공권·환율·성수기에 따라 달라진다.",
+        "> 4인 가족·부모님 동반 여행의 시간대별 일정, 4인 예상 비용표, 준비물 체크리스트, 제휴 추천코드를 한곳에 모은 한국어 여행 준비 허브. 모든 금액은 글 작성 시점 기준 4인 예상치이며 항공권·환율·성수기에 따라 달라진다.",
         "",
         "운영: TRIP BRIDGE (개인 운영). 일부 링크는 제휴(어필리에이트) 링크이며, 예약 시 수수료를 받을 수 있다. 가격과 조건은 예약 사이트에서 최종 확인해야 한다.",
         "",
