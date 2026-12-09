@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>QA</title>
+<style>body{margin:0;font:12px sans-serif}iframe{display:block;border:0;overflow:hidden}section{padding:4px}</style>
+</head><body>
+<script>
+const posts = ["2026-12-09-andong-yeongju-1n2d-family","2026-12-09-hanoi-halongbay-3n4d-family","2026-12-09-osaka-2n3d-kids-family"];
+document.write(posts.map(p=>`<section><b>${p} 1280</b><iframe id="d-${p}" width="1280" height="1100" src="posts/${p}.html"></iframe></section><section><b>${p} 390</b><iframe id="m-${p}" width="390" height="1100" src="posts/${p}.html"></iframe></section>`).join(""));
+</script>
+</body></html>
