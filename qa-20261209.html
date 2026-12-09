@@ -1,13 +1,16 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><title>QA</title>
 <style>
-html,body{margin:0;padding:0;background:#eee;font:11px sans-serif}
-section{display:flex;gap:12px;align-items:flex-start;height:905px;overflow:hidden;padding:0 0 0 0}
-iframe{display:block;border:0;background:#fff}
+html,body{margin:0;padding:0;background:#bbb;overflow:hidden}
+iframe{position:absolute;top:0;border:0;background:#fff}
+#d{left:0;width:1280px;height:945px}
+#m{left:1296px;width:390px;height:945px}
 </style>
 </head><body>
+<iframe id="d"></iframe><iframe id="m"></iframe>
 <script>
-const posts = ["2026-12-09-andong-yeongju-1n2d-family","2026-12-09-hanoi-halongbay-3n4d-family","2026-12-09-osaka-2n3d-kids-family"];
-document.write(posts.map((p,i)=>`<section id="p${i+1}"><iframe width="1280" height="905" src="posts/${p}.html"></iframe><iframe width="390" height="905" src="posts/${p}.html"></iframe></section>`).join(""));
+var p = new URLSearchParams(location.search).get('p') || '2026-12-09-andong-yeongju-1n2d-family';
+document.getElementById('d').src = 'posts/' + p + '.html';
+document.getElementById('m').src = 'posts/' + p + '.html';
 </script>
 </body></html>
