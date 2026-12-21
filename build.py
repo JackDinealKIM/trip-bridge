@@ -43,7 +43,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = {
     "name": "TRIP BRIDGE",
     "name_ko": "트립브릿지",
-    "url": "https://jackdinealkim.github.io/trip-bridge",
+    "url": "https://tripbridge.kr",
     "tagline": "여행 동선 · 4인 가족 예산 · 추천코드",
     "description": "4인 가족·부모님 동반 여행의 시간대별 일정, 예상 비용표, 준비물, 추천코드를 한곳에 모은 여행 준비 허브.",
     "locale": "ko_KR",

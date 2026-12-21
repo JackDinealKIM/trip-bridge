@@ -2,8 +2,8 @@
 
 국내·동남아·해외 여행 코스, 4인 가족 예상 비용표, 준비물 체크리스트, 추천코드를 한곳에 모은 여행 준비 허브입니다.
 
-- 라이브: https://jackdinealkim.github.io/trip-bridge/
-- 블로그: https://jackdinealkim.github.io/trip-bridge/blog/
+- 라이브: https://tripbridge.kr/
+- 블로그: https://tripbridge.kr/blog/
 - 호스팅: GitHub Pages (main 브랜치 `/`) · 유지비 0원
 - 빌드: `python3 build.py` (Python 3 + PyYAML). Node.js는 쓰지 않습니다.
 
