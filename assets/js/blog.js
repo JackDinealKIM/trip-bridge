@@ -1,6 +1,6 @@
 /* =============================================================================
-   TRIP BRIDGE — blog.js
-   블로그 아카이브 필터(지역·태그), 읽기 진행률, 제휴 링크 동기화
+   TripBridge — blog.js
+   블로그 아카이브 필터(지역·태그), 읽기 진행률
    필터는 정적 HTML을 숨기기만 한다. JS가 없으면 전체 글이 그대로 보인다.
    ========================================================================== */
 (function () {
@@ -11,18 +11,6 @@
   var $$ = function (sel, root) {
     return Array.prototype.slice.call((root || document).querySelectorAll(sel));
   };
-
-  /* --------------------------------------------------- affiliate link sync */
-  /* data/guides.js 의 affiliates.url 을 단일 원본으로 쓴다. */
-  if (D.affiliates) {
-    $$('[data-aff]').forEach(function (el) {
-      var key = el.getAttribute('data-aff');
-      var aff = D.affiliates[key];
-      if (aff && aff.url && el.getAttribute('href') !== aff.url) {
-        el.setAttribute('href', aff.url);
-      }
-    });
-  }
 
   /* ------------------------------------------------------ reading progress */
   var bar = $('.read-progress > span');
@@ -128,8 +116,9 @@
   if (hash) {
     if (tabs.some(function (t) { return t.getAttribute('data-cat') === hash; })) {
       state.cat = hash;
-    } else if (chips.some(function (c) { return c.getAttribute('data-tag') === hash; })) {
-      state.tag = hash;
+    } else if (chips.some(function (c) { return (c.id || '') === hash || c.getAttribute('data-tag') === hash; })) {
+      var hit = chips.filter(function (c) { return (c.id || '') === hash || c.getAttribute('data-tag') === hash; })[0];
+      state.tag = hit.getAttribute('data-tag');
       setChipsOpen(true);
     }
   }

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TRIP BRIDGE — editorial travel bridge
+   TripBridge — editorial travel bridge
    White paper, ocean blue, deep navy. Hairline rules, generous space.
    ========================================================================== */
 
@@ -327,17 +327,6 @@ table { border-collapse: collapse; }
 .empty-state.is-visible { display: block; }
 .empty-state strong { display: block; color: var(--ink); font-size: 17px; margin-bottom: 6px; font-weight: 700; }
 
-/* ---------- Ad slot ---------- */
-.ad-slot {
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 8px; text-align: center; padding: 30px 24px;
-  border: 1px dashed var(--line-strong); border-radius: var(--r); background: var(--paper-2);
-  color: var(--faint);
-}
-.ad-slot__label { font-size: 9.5px; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 650; }
-.ad-slot__text { font-size: 13px; color: var(--muted); }
-.section .ad-slot { margin-top: clamp(36px, 5vw, 56px); }
-
 /* ---------- Steps ---------- */
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
 .step { padding: 30px 28px 30px 0; border-right: 1px solid var(--line); }
@@ -346,31 +335,6 @@ table { border-collapse: collapse; }
 .step__n { font-size: 11px; letter-spacing: 0.22em; color: var(--ocean); font-weight: 650; }
 .step h3 { margin: 12px 0 8px; font-size: 1.08rem; }
 .step p { font-size: 13.8px; line-height: 1.75; color: var(--muted); }
-
-/* ---------- Codes ---------- */
-.codes { border-top: 1px solid var(--ink); }
-.code-row {
-  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.5fr) 248px 176px;
-  gap: 20px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line);
-}
-.code-brand { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.code-brand strong { color: var(--ink); font-size: 15px; font-weight: 700; letter-spacing: -0.02em; }
-.code-brand span { font-size: 11.5px; color: var(--muted); letter-spacing: 0.04em; }
-.code-benefit { font-size: 13.8px; color: var(--body); line-height: 1.65; }
-.code-value {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  border: 1px dashed var(--line-strong); border-radius: 2px; background: var(--paper-2);
-  padding: 9px 12px; min-width: 0;
-}
-.code-value code {
-  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: 12.5px; letter-spacing: 0.04em; color: var(--ink); font-weight: 600;
-  white-space: nowrap;
-}
-.code-actions { display: flex; gap: 8px; justify-content: flex-end; }
-.copy-btn { min-width: 72px; }
-.copy-btn.is-copied { background: var(--ocean); border-color: var(--ocean); color: #fff; }
-.code-note { margin-top: 16px; font-size: 12px; color: var(--faint); }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--ink); color: #CBD5E1; padding: clamp(48px, 6vw, 72px) 0 36px; margin-top: 0; }
@@ -444,15 +408,6 @@ table { border-collapse: collapse; }
 .slot div { font-size: 14.5px; line-height: 1.7; color: var(--body); }
 .slot strong { display: block; color: var(--ink); font-weight: 650; font-size: 14.5px; }
 .slot span.note { display: block; font-size: 12.8px; color: var(--muted); margin-top: 3px; line-height: 1.65; }
-
-.booking {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px;
-  margin-top: 18px; padding: 15px 18px; background: var(--paper-2);
-  border-left: 2px solid var(--ocean); border-radius: 0 var(--r) var(--r) 0;
-}
-.booking__label { font-size: 13px; color: var(--ink-2); font-weight: 600; }
-.booking__label small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 450; margin-top: 2px; }
-.booking__links { display: flex; gap: 8px; flex-wrap: wrap; }
 
 .tip {
   margin: 22px 0 0; padding: 18px 20px; border: 1px solid var(--line);
@@ -539,8 +494,6 @@ table { border-collapse: collapse; }
 .check-item .hint { display: block; font-size: 12.6px; color: var(--muted); font-weight: 430; margin-top: 3px; line-height: 1.65; }
 .check-item.is-done label { color: var(--faint); text-decoration: line-through; text-decoration-color: var(--line-strong); }
 .check-item.is-done .hint { color: #B6C2D1; }
-.check-item .buy { font-size: 11.5px; color: var(--ocean); border: 1px solid var(--line); border-radius: 2px; padding: 5px 9px; white-space: nowrap; font-weight: 600; }
-.check-item .buy:hover { border-color: var(--ocean); }
 
 /* ---------- Aside cards ---------- */
 .side-card { border: 1px solid var(--line); border-radius: var(--r); background: #fff; padding: 22px; }
@@ -595,8 +548,6 @@ table { border-collapse: collapse; }
    ========================================================================== */
 @media (max-width: 1080px) {
   .with-aside { grid-template-columns: minmax(0, 1fr) 280px; gap: 36px; }
-  .code-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) 228px; }
-  .code-actions { grid-column: 1 / -1; justify-content: flex-start; }
   .costbars { grid-template-columns: 1fr; }
 }
 
@@ -631,10 +582,6 @@ table { border-collapse: collapse; }
   .hero__facts { gap: 8px 20px; }
   .filters { flex-direction: column; align-items: flex-start; }
   .filters__chips { width: 100%; }
-  .code-row { grid-template-columns: 1fr; gap: 12px; padding: 20px 0; }
-  .code-value { width: 100%; }
-  .code-actions { grid-column: auto; }
-  .code-actions .btn { flex: 1; }
   .costbars { grid-template-columns: 1fr; }
   .related-grid { grid-template-columns: 1fr; }
   .aside { grid-template-columns: 1fr; }
@@ -665,7 +612,6 @@ table { border-collapse: collapse; }
   .cmp-card dd { color: var(--ink); font-weight: 550; font-variant-numeric: tabular-nums; }
   .cmp-table-desktop { display: none; }
   .check-item { grid-template-columns: auto minmax(0, 1fr); }
-  .check-item .buy { grid-column: 2; width: fit-content; }
 }
 
 @media (max-width: 420px) {
@@ -685,6 +631,6 @@ table { border-collapse: collapse; }
   .day__head > *, .filters > *, .blog-toolbar > *, .check-item > * { min-width: 0; }
   .summary-cell, .slot > * { min-width: 0; }
   img, picture, video, iframe, canvas, svg { max-width: 100%; }
-  .code-value, .code-row code, .meta-line { overflow-wrap: anywhere; }
+  .meta-line { overflow-wrap: anywhere; }
   .btn { max-width: 100%; }
 }

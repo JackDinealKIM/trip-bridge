@@ -1,6 +1,6 @@
 /* =============================================================================
-   TRIP BRIDGE — app.js
-   메인 카드/필터, 추천코드 복사, 준비물 체크리스트(localStorage), 공통 UI
+   TripBridge — app.js
+   메인 카드/필터, 준비물 체크리스트(localStorage), 공통 UI
    ========================================================================== */
 (function () {
   'use strict';
@@ -52,48 +52,9 @@
     if (history.replaceState) history.replaceState(null, '', id);
   });
 
-  /* ------------------------------------------------------------------ copy */
+  /* ------------------------------------------------------------------ live */
   var live = $('[data-live]');
   function announce(msg) { if (live) live.textContent = msg; }
-
-  function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text);
-    }
-    return new Promise(function (resolve, reject) {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.top = '-1000px';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy') ? resolve() : reject(new Error('execCommand failed')); }
-      catch (err) { reject(err); }
-      finally { document.body.removeChild(ta); }
-    });
-  }
-
-  document.addEventListener('click', function (e) {
-    var btn = e.target.closest ? e.target.closest('[data-copy]') : null;
-    if (!btn) return;
-    var value = btn.getAttribute('data-copy');
-    copyText(value).then(function () {
-      var original = btn.getAttribute('data-label') || btn.textContent.trim();
-      btn.setAttribute('data-label', original);
-      btn.classList.add('is-copied');
-      btn.textContent = '복사 완료';
-      announce('추천코드 ' + value + ' 를 복사했습니다.');
-      clearTimeout(btn._t);
-      btn._t = setTimeout(function () {
-        btn.classList.remove('is-copied');
-        btn.textContent = original;
-      }, 1800);
-    }).catch(function () {
-      announce('복사에 실패했습니다. 코드를 길게 눌러 직접 복사해 주세요.');
-      btn.textContent = '직접 복사';
-    });
-  });
 
   /* ------------------------------------------------------------ guide grid */
   var grid = $('[data-guide-grid]');
@@ -199,25 +160,6 @@
     apply();
   }
 
-  /* ----------------------------------------------------------------- codes */
-  var codeList = $('[data-code-list]');
-  if (codeList && D.codes) {
-    codeList.innerHTML = D.codes.map(function (c) {
-      var aff = (D.affiliates && D.affiliates[c.affiliate]) || { name: c.brand, url: '#' };
-      return '' +
-        '<div class="code-row">' +
-          '<div class="code-brand"><strong>' + c.brand + '</strong><span>' + c.category + '</span></div>' +
-          '<p class="code-benefit">' + c.benefit + '</p>' +
-          '<div class="code-value"><code>' + c.code + '</code>' +
-            '<button class="btn btn--ghost btn--sm copy-btn" type="button" data-copy="' + c.code + '" aria-label="' + c.brand + ' 추천코드 복사">복사</button>' +
-          '</div>' +
-          '<div class="code-actions">' +
-            '<a class="btn btn--primary btn--sm" href="' + aff.url + '" target="_blank" rel="noopener noreferrer sponsored">' + aff.name + ' 이동</a>' +
-          '</div>' +
-        '</div>';
-    }).join('');
-  }
-
   /* ------------------------------------------------------------- checklist */
   var checkRoot = $('[data-checklist]');
   if (checkRoot && D.checklist) {
@@ -230,16 +172,12 @@
 
     checkRoot.innerHTML = D.checklist.map(function (g) {
       var items = g.items.map(function (it) {
-        var buy = it.buy
-          ? '<a class="buy" href="' + ((D.affiliates && D.affiliates.coupang) ? D.affiliates.coupang.url : 'https://www.coupang.com/') + 'np/search?q=' + encodeURIComponent(it.buy) + '" target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 보기</a>'
-          : '';
         return '' +
           '<div class="check-item" data-item="' + g.id + '.' + it.id + '">' +
             '<input type="checkbox" id="ck-' + g.id + '-' + it.id + '" data-check="' + g.id + '.' + it.id + '"' + (saved[g.id + '.' + it.id] ? ' checked' : '') + '>' +
             '<label for="ck-' + g.id + '-' + it.id + '"><span>' + it.label + '</span>' +
               (it.hint ? '<span class="hint">' + it.hint + '</span>' : '') +
             '</label>' +
-            buy +
           '</div>';
       }).join('');
       return '' +

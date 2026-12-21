@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-TRIP BRIDGE — Astro-style static site builder (Python 3 only)
+TripBridge — Astro-style static site builder (Python 3 only)
 
     python3 build.py            # build everything
     python3 build.py --clean    # remove generated pages first
 
 읽는 곳
     content/posts/*.md          글 1편 = 파일 1개 (YAML frontmatter + Markdown)
-    data/guides.js              어필리에이트 링크·추천코드의 단일 원본
+    data/guides.js              코스 카드·준비물 체크리스트 데이터 (메인·준비물 페이지용)
 
 만드는 곳
     posts/<slug>.html           글 페이지 (SEO/AEO 메타, JSON-LD, 관련 글)
@@ -41,14 +41,14 @@ import yaml
 ROOT = Path(__file__).resolve().parent
 
 SITE = {
-    "name": "TRIP BRIDGE",
+    "name": "TripBridge",
     "name_ko": "트립브릿지",
     "url": "https://tripbridge.kr",
-    "tagline": "여행 동선 · 4인 가족 예산 · 추천코드",
-    "description": "4인 가족·부모님 동반 여행의 시간대별 일정, 예상 비용표, 준비물, 추천코드를 한곳에 모은 여행 준비 허브.",
+    "tagline": "여행 동선 · 4인 가족 예산 · 준비물 체크리스트",
+    "description": "4인 가족·부모님 동반 여행의 시간대별 일정, 예상 비용표, 27개 준비물 체크리스트를 한곳에 모은 여행 준비 허브.",
     "locale": "ko_KR",
     "lang": "ko",
-    "author": "TRIP BRIDGE",
+    "author": "TripBridge",
     "since": "2026",
 }
 
@@ -83,8 +83,8 @@ GUIDE_INDEX = [
     },
     {
         "url": "sea-checklist-codes.html",
-        "title": "동남아·해외여행 전날 체크리스트 & 추천코드",
-        "desc": "여권부터 상비약까지 27개 항목. 체크 상태가 저장되고, 품목마다 구매 링크와 추천코드가 붙어 있습니다.",
+        "title": "동남아·해외여행 전날 준비물 체크리스트",
+        "desc": "여권부터 상비약까지 27개 항목. 체크한 상태는 브라우저에 저장되고, 출국 전날 서류 → 결제·통신 → 가방 순서로 비워 나갑니다.",
         "image": "assets/images/sea-flatlay-card.webp",
         "image_alt": "흰 리넨 위에 놓인 여권, 탑승권, 유심, 상비약 등 여행 준비물",
         "meta": "출국 전날 · 27개 항목",
@@ -102,12 +102,6 @@ GUIDE_INDEX = [
         "cost": "4인 약 184만원",
     },
 ]
-
-AD_SLOT = """<aside class="ad-slot" aria-label="광고 영역">
-        <span class="ad-slot__label">Advertisement</span>
-        <span class="ad-slot__text">광고 영역입니다. 애드센스 코드나 제휴 배너로 교체하세요.</span>
-      </aside>"""
-
 
 # --------------------------------------------------------------------------- #
 # helpers
@@ -148,35 +142,9 @@ def jsonld(obj) -> str:
     return json.dumps(obj, ensure_ascii=False, indent=2)
 
 
-# --------------------------------------------------------------------------- #
-# data/guides.js — 어필리에이트 · 추천코드의 단일 원본
-# --------------------------------------------------------------------------- #
-def load_guides_js() -> tuple[dict, list]:
-    src = (ROOT / "data" / "guides.js").read_text(encoding="utf-8")
-
-    affiliates = {}
-    aff_block = re.search(r"affiliates:\s*\{(.*?)\n  \}", src, re.S)
-    if aff_block:
-        for key, name, url in re.findall(
-            r"(\w+):\s*\{\s*name:\s*'([^']*)',\s*url:\s*'([^']*)'", aff_block.group(1)
-        ):
-            affiliates[key] = {"name": name, "url": url}
-
-    codes = []
-    codes_block = re.search(r"codes:\s*\[(.*?)\n  \]", src, re.S)
-    if codes_block:
-        for item in re.findall(r"\{([^{}]*code:[^{}]*)\}", codes_block.group(1)):
-            fields = {}
-            for key, value in re.findall(r"(\w+):\s*'([^']*)'", item):
-                fields[key] = value
-            if "code" in fields and "brand" in fields:
-                codes.append(fields)
-
-    if not affiliates or not codes:
-        raise SystemExit(
-            "data/guides.js에서 affiliates/codes를 읽지 못했습니다. 형식이 바뀌었는지 확인하세요."
-        )
-    return affiliates, codes
+def tag_anchor(text: str) -> str:
+    """태그 딥링크용 앵커 id (공백은 하이픈으로)."""
+    return re.sub(r"\s+", "-", text.strip())
 
 
 # --------------------------------------------------------------------------- #
@@ -220,13 +188,12 @@ class Markdown:
 
     지원: h2~h4, 문단, 굵게/기울임/인라인코드, 링크, 이미지, 목록(1단 중첩),
     표(data-label 자동), 인용, 구분선, ``` 코드블록,
-    ::: day / ::: assify / ::: codes / ::: tip 지시자
+    ::: day / ::: tip 지시자
+    (예전 글에 남아 있을 수 있는 ::: affiliate / ::: codes 블록은 무시한다)
     """
 
-    def __init__(self, base: str, affiliates: dict, codes: list):
+    def __init__(self, base: str):
         self.base = base
-        self.affiliates = affiliates
-        self.codes = codes
         self.headings: list[tuple[int, str, str]] = []
         self.used_ids: set[str] = set()
 
@@ -445,10 +412,8 @@ class Markdown:
         name = name.strip()
         if name == "day":
             return self.day_block(lines)
-        if name == "affiliate":
-            return self.aff_box(lines)
-        if name == "codes":
-            return self.code_box(lines)
+        if name in ("affiliate", "codes"):
+            return ""
         if name == "tip":
             text = " ".join(l.strip() for l in lines if l.strip())
             return (
@@ -490,69 +455,6 @@ class Markdown:
             f'<div class="slots">{"".join(slots)}</div></div>'
         )
 
-    def aff_box(self, lines: list[str]) -> str:
-        fields = {}
-        for line in lines:
-            if ":" in line:
-                key, value = line.split(":", 1)
-                fields[key.strip()] = value.strip()
-        title = fields.pop("title", "이 글에서 쓰는 예약처")
-        note = fields.pop("note", "")
-        links = []
-        for key, label in fields.items():
-            aff = self.affiliates.get(key)
-            if not aff:
-                continue
-            links.append(
-                f'<a class="aff-link" href="{esc(aff["url"])}" target="_blank" '
-                f'rel="noopener noreferrer sponsored" data-aff="{esc(key)}">'
-                f'<span>{esc(aff["name"])}</span><small>{self.inline(label)}</small>'
-                '<span class="aff-arrow" aria-hidden="true">→</span></a>'
-            )
-        return (
-            '<aside class="aff-box" aria-label="예약 링크">'
-            '<p class="aff-box__label">Book</p>'
-            f"<h3>{self.inline(title)}</h3>"
-            + (f'<p class="aff-box__note">{self.inline(note)}</p>' if note else "")
-            + f'<div class="aff-links">{"".join(links)}</div>'
-            '<p class="aff-disclosure">이 영역의 링크는 제휴 활동의 일환으로, 예약 시 수수료를 받을 수 있습니다. '
-            "요금과 조건은 예약 사이트에서 최종 확인하세요.</p>"
-            "</aside>"
-        )
-
-    def code_box(self, lines: list[str]) -> str:
-        wanted = []
-        for line in lines:
-            if ":" in line:
-                wanted.append(line.split(":", 1)[0].strip())
-        if not wanted:
-            wanted = ["klook", "agoda", "myrealtrip"]
-        rows = []
-        for item in self.codes:
-            if wanted and item.get("affiliate") not in wanted:
-                continue
-            rows.append(
-                '<div class="mini-code">'
-                f'<span class="mini-code__brand">{esc(item["brand"])}</span>'
-                f'<span class="mini-code__benefit">{esc(item.get("benefit", ""))}</span>'
-                f'<code>{esc(item["code"])}</code>'
-                f'<button class="btn btn--ghost btn--sm copy-btn" type="button" '
-                f'data-copy="{esc(item["code"])}" aria-label="{esc(item["brand"])} 추천코드 복사">복사</button>'
-                "</div>"
-            )
-        if not rows:
-            return ""
-        return (
-            '<aside class="code-box" aria-label="추천코드">'
-            '<p class="code-box__label">Codes</p>'
-            "<h3>예약 전에 코드부터</h3>"
-            '<p class="code-box__note">결제 화면의 프로모션 코드 칸에 붙여 넣으세요. '
-            "일부 코드는 제휴 발급 전 임시 코드이며, 할인율은 각 사이트 정책에 따라 달라집니다.</p>"
-            f'<div class="mini-codes">{"".join(rows)}</div>'
-            "</aside>"
-        )
-
-
 # --------------------------------------------------------------------------- #
 # shell
 # --------------------------------------------------------------------------- #
@@ -564,8 +466,8 @@ def header(base: str, active: str) -> str:
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="{base}index.html" aria-label="TRIP BRIDGE 홈">
-      <span class="brand__mark">TRIP BRIDGE</span>
+    <a class="brand" href="{base}index.html" aria-label="TripBridge 홈">
+      <span class="brand__mark">TripBridge</span>
       <span class="brand__sub">트립브릿지</span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
@@ -573,7 +475,7 @@ def header(base: str, active: str) -> str:
       <a href="{base}blog/index.html"{nav_class('blog')}>블로그</a>
       <a href="{base}family-60th-budget.html">비용표</a>
       <a href="{base}sea-checklist-codes.html">준비물</a>
-      <a href="{base}index.html#codes">추천코드</a>
+      <a href="{base}jeju-family-2n3d.html">제주</a>
     </nav>
     <div class="header-cta">
       <a class="btn btn--primary btn--sm" href="{base}blog/index.html">블로그 전체 보기</a>
@@ -589,7 +491,7 @@ def header(base: str, active: str) -> str:
     <a href="{base}family-60th-budget.html">환갑여행 비용 비교</a>
     <a href="{base}sea-checklist-codes.html">준비물 체크리스트</a>
     <a href="{base}jeju-family-2n3d.html">제주 2박 3일</a>
-    <a class="btn btn--primary btn--block" href="{base}index.html#codes">추천코드 모아보기</a>
+    <a class="btn btn--primary btn--block" href="{base}sea-checklist-codes.html">준비물 체크리스트 열기</a>
   </div>
 </header>"""
 
@@ -599,8 +501,8 @@ def footer(base: str) -> str:
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <span class="brand__mark">TRIP BRIDGE</span>
-        <p>여행 동선, 4인 가족 예산, 준비물, 추천코드를 한곳에 모은 여행 준비 허브입니다. 광고와 제휴 링크로 운영됩니다.</p>
+        <span class="brand__mark">TripBridge</span>
+        <p>여행 동선, 4인 가족 예산, 27개 준비물 체크리스트를 한곳에 모은 여행 준비 허브입니다.</p>
       </div>
       <nav class="footer-nav" aria-label="사이트 맵">
         <a href="{base}blog/index.html">블로그</a>
@@ -608,14 +510,13 @@ def footer(base: str) -> str:
         <a href="{base}family-60th-budget.html">환갑여행 비용 비교</a>
         <a href="{base}jeju-family-2n3d.html">제주 2박 3일</a>
         <a href="{base}sea-checklist-codes.html">준비물 체크리스트</a>
-        <a href="{base}index.html#codes">추천코드 모음</a>
         <a href="{base}index.html#guides">전체 가이드</a>
         <a href="{base}rss.xml">RSS</a>
       </nav>
     </div>
-    <p class="footer-disclaimer">일부 링크는 제휴(어필리에이트) 활동의 일환으로 수수료를 제공받을 수 있습니다. 표시된 비용은 각 글 작성 시점 기준 4인 가족 예상치이며, 항공권·환율·성수기에 따라 달라질 수 있습니다.</p>
+    <p class="footer-disclaimer">표시된 비용은 각 글 작성 시점 기준 4인 가족 예상치이며, 항공권·환율·성수기에 따라 달라질 수 있습니다.</p>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> TRIP BRIDGE. All rights reserved.</span>
+      <span>© <span data-year>2026</span> TripBridge. All rights reserved.</span>
       <span>트립브릿지 · 여행 준비 허브</span>
     </div>
   </div>
@@ -648,12 +549,12 @@ def head(
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 {keywords_html}
-<meta name="author" content="TRIP BRIDGE">
+<meta name="author" content="TripBridge">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="theme-color" content="#0F172A">
 <link rel="canonical" href="{esc(canonical)}">
 <meta property="og:type" content="{esc(og_type)}">
-<meta property="og:site_name" content="TRIP BRIDGE">
+<meta property="og:site_name" content="TripBridge">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="{esc(og_title)}">
 <meta property="og:description" content="{esc(description)}">
@@ -665,7 +566,7 @@ def head(
 <meta name="twitter:title" content="{esc(og_title)}">
 <meta name="twitter:description" content="{esc(description)}">
 <meta name="twitter:image" content="{esc(og_image)}">
-<link rel="alternate" type="application/rss+xml" title="TRIP BRIDGE 블로그" href="{base}rss.xml">
+<link rel="alternate" type="application/rss+xml" title="TripBridge 블로그" href="{base}rss.xml">
 <link rel="icon" href="{base}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{base}assets/fonts/PretendardVariable-subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{base}assets/css/style.css">
@@ -724,9 +625,9 @@ def related_items(post: dict, posts: list[dict], limit: int = 3) -> list[dict]:
     return [item for _, item in scored[:limit]]
 
 
-def post_page(post: dict, posts: list[dict], affiliates: dict, codes: list) -> str:
+def post_page(post: dict, posts: list[dict]) -> str:
     base = "../"
-    md = Markdown(base, affiliates, codes)
+    md = Markdown(base)
     body_html = md.render(post["body"])
     info = post["meta_info"]
     cat = CATEGORIES[post["category"]]
@@ -782,7 +683,7 @@ def post_page(post: dict, posts: list[dict], affiliates: dict, codes: list) -> s
     )
 
     tags = "".join(
-        f'<a class="tag-pill" href="{base}blog/index.html#{quote(t)}">#{esc(t)}</a>'
+        f'<a class="tag-pill" href="{base}blog/index.html#{quote(tag_anchor(t))}">#{esc(t)}</a>'
         for t in post["tags"]
     )
 
@@ -800,14 +701,6 @@ def post_page(post: dict, posts: list[dict], affiliates: dict, codes: list) -> s
         for other in posts
         if other["slug"] != post["slug"]
     ) or '<p class="small muted">아직 다른 글이 없습니다.</p>'
-
-    book_links = "".join(
-        f'<a class="btn {"btn--onDark" if i else "btn--ocean"} btn--block" '
-        f'href="{esc(affiliates[key]["url"])}" target="_blank" rel="noopener noreferrer sponsored" '
-        f'data-aff="{esc(key)}">{esc(affiliates[key]["name"])} 예약</a>'
-        for i, key in enumerate(["agoda", "klook", "myrealtrip"])
-        if key in affiliates
-    )
 
     breadcrumb = breadcrumb_ld([
         ("홈", ""),
@@ -858,7 +751,7 @@ def post_page(post: dict, posts: list[dict], affiliates: dict, codes: list) -> s
 
     page_head = head(
         base=base,
-        title=f"{post['title']} | TRIP BRIDGE",
+        title=f"{post['title']} | TripBridge",
         description=post["description"],
         canonical=post["abs_url"],
         og_image=url_abs(og_image),
@@ -883,7 +776,7 @@ def post_page(post: dict, posts: list[dict], affiliates: dict, codes: list) -> s
 <main id="main">
   <div class="container">
     <nav class="crumbs" aria-label="현재 위치">
-      <a href="{base}index.html">TRIP BRIDGE</a><span class="sep">/</span>
+      <a href="{base}index.html">TripBridge</a><span class="sep">/</span>
       <a href="{base}blog/index.html">블로그</a><span class="sep">/</span>
       <a href="{base}blog/index.html#{cat['id']}">{esc(cat['label'])}</a><span class="sep">/</span>
       <span>{esc(post['title'])}</span>
@@ -914,24 +807,16 @@ def post_page(post: dict, posts: list[dict], affiliates: dict, codes: list) -> s
         {body_html}
         <div class="post-cta">
           <p class="post-cta__label">Next</p>
-          <p>예약 전에 <a href="{base}index.html#codes">추천코드</a>를 먼저 확인하고, 출국 전날에는 <a href="{base}sea-checklist-codes.html">27개 체크리스트</a>를 비우세요.</p>
+          <p>출국 전날에는 <a href="{base}sea-checklist-codes.html">27개 준비물 체크리스트</a>를 비우고, 여행 경비가 궁금하면 <a href="{base}family-60th-budget.html">4인 비용 비교</a>를 확인하세요.</p>
         </div>
-        {AD_SLOT}
         {faq_html}
         <footer class="post-foot">
           <p class="small muted">이 글의 비용은 작성 시점 검색 기준 4인 예상치입니다. 항공권·환율·성수기에 따라 달라질 수 있으며, 예약 전 최종 금액을 확인하세요.</p>
-          <p class="small muted">© TRIP BRIDGE · 이 글은 제휴 링크를 포함하며, 예약 시 수수료를 받을 수 있습니다.</p>
+          <p class="small muted">© TripBridge · 여행 준비 허브</p>
         </footer>
       </article>
 
-      <aside class="aside" aria-label="예약과 다른 글">
-        <div class="side-card side-card--ink">
-          <p class="side-card__label">Book in one place</p>
-          <h3>이 코스 예약</h3>
-          <p>항공·숙소·투어를 각각 예약하면 조합이 흩어집니다. 아래 세 곳이면 이 일정의 예약은 끝납니다.</p>
-          {book_links}
-        </div>
-
+      <aside class="aside" aria-label="다른 글">
         <div class="side-card">
           <p class="side-card__label">Blog</p>
           <div class="side-list">{recent}</div>
@@ -939,9 +824,9 @@ def post_page(post: dict, posts: list[dict], affiliates: dict, codes: list) -> s
         </div>
 
         <div class="side-card">
-          <p class="side-card__label">Before you book</p>
-          <p>추천코드를 먼저 복사해 두면 결제 화면에서 바로 붙여 넣을 수 있습니다.</p>
-          <a class="btn btn--ghost btn--block btn--sm" href="{base}index.html#codes">추천코드 모음 보기</a>
+          <p class="side-card__label">Before you go</p>
+          <p>출국 전날 체크리스트 27개 항목으로 준비물을 마무리하세요. 체크 상태는 브라우저에 저장됩니다.</p>
+          <a class="btn btn--ghost btn--block btn--sm" href="{base}sea-checklist-codes.html">준비물 체크리스트 보기</a>
         </div>
       </aside>
     </div>
@@ -988,12 +873,12 @@ def post_card(post: dict, base: str) -> str:
 def blog_page(posts: list[dict]) -> str:
     base = "../"
     counts = {cat: sum(1 for p in posts if p["category"] == cat) for cat in CATEGORY_ORDER}
-    tabs = f'<button class="tab" type="button" role="tab" data-cat="all" aria-selected="true">전체 <span class="c">{len(posts)}</span></button>'
+    tabs = f'<button class="tab" type="button" role="tab" id="all" data-cat="all" aria-selected="true">전체 <span class="c">{len(posts)}</span></button>'
     for cat in CATEGORY_ORDER:
         if not counts[cat]:
             continue
         tabs += (
-            f'<button class="tab" type="button" role="tab" data-cat="{CATEGORIES[cat]["id"]}" '
+            f'<button class="tab" type="button" role="tab" id="{CATEGORIES[cat]["id"]}" data-cat="{CATEGORIES[cat]["id"]}" '
             f'aria-selected="false">{cat} <span class="c">{counts[cat]}</span></button>'
         )
     all_tags = []
@@ -1002,7 +887,7 @@ def blog_page(posts: list[dict]) -> str:
             if t not in all_tags:
                 all_tags.append(t)
     chips = "".join(
-        f'<button class="chip" type="button" data-tag="{esc(t)}" aria-pressed="false">#{esc(t)}</button>'
+        f'<button class="chip" type="button" id="{esc(tag_anchor(t))}" data-tag="{esc(t)}" aria-pressed="false">#{esc(t)}</button>'
         for t in all_tags
     )
     cards = "\n".join(post_card(p, base) for p in posts) or '<p class="small muted">아직 글이 없습니다.</p>'
@@ -1027,7 +912,7 @@ def blog_page(posts: list[dict]) -> str:
     blog_ld = {
         "@context": "https://schema.org",
         "@type": "Blog",
-        "name": "TRIP BRIDGE 블로그",
+        "name": "TripBridge 블로그",
         "description": "4인 가족·부모님 동반 여행의 시간대별 일정과 예상 비용표, 준비물을 정리한 한국어 여행 블로그.",
         "url": url_abs("blog/"),
         "inLanguage": "ko-KR",
@@ -1047,7 +932,7 @@ def blog_page(posts: list[dict]) -> str:
     collection_ld = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
-        "name": "여행 준비 노트 — TRIP BRIDGE 블로그",
+        "name": "여행 준비 노트 — TripBridge 블로그",
         "url": url_abs("blog/"),
         "mainEntity": {"@type": "ItemList", "itemListElement": items},
     }
@@ -1055,7 +940,7 @@ def blog_page(posts: list[dict]) -> str:
 
     page_head = head(
         base=base,
-        title=f"여행 준비 노트 — 4인 가족 여행 일정·비용표 {len(posts)}편 | TRIP BRIDGE",
+        title=f"여행 준비 노트 — 4인 가족 여행 일정·비용표 {len(posts)}편 | TripBridge",
         description=(
             "국내·동남아·해외 4인 가족 여행의 시간대별 일정과 예상 비용표를 정리한 블로그 "
             f"{len(posts)}편. 최신 글: {posts[0]['title']}, {posts[1]['title'] if len(posts) > 1 else ''}"
@@ -1081,7 +966,7 @@ def blog_page(posts: list[dict]) -> str:
   <section class="blog-hero">
     <div class="container">
       <nav class="crumbs" aria-label="현재 위치">
-        <a href="{base}index.html">TRIP BRIDGE</a><span class="sep">/</span><span>블로그</span>
+        <a href="{base}index.html">TripBridge</a><span class="sep">/</span><span>블로그</span>
       </nav>
       <p class="eyebrow">Blog · 여행 준비 노트</p>
       <h1>가는 곳보다, <em>어떤 순서로</em> 가는지</h1>
@@ -1115,8 +1000,6 @@ def blog_page(posts: list[dict]) -> str:
         <strong>해당 조건의 글이 아직 없습니다</strong>
         다른 지역이나 태그를 선택해 보세요.
       </div>
-
-      {AD_SLOT}
     </div>
   </section>
 
@@ -1252,7 +1135,7 @@ def rss(posts: list[dict]) -> str:
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
         "  <channel>\n"
-        "    <title>TRIP BRIDGE 블로그</title>\n"
+        "    <title>TripBridge 블로그</title>\n"
         f"    <link>{SITE['url']}/blog/</link>\n"
         "    <description>4인 가족·부모님 동반 여행의 일정과 예상 비용표</description>\n"
         "    <language>ko-KR</language>\n"
@@ -1265,11 +1148,11 @@ def rss(posts: list[dict]) -> str:
 
 def llms_txt(posts: list[dict]) -> str:
     lines = [
-        "# TRIP BRIDGE (트립브릿지)",
+        "# TripBridge (트립브릿지)",
         "",
-        "> 4인 가족·부모님 동반 여행의 시간대별 일정, 4인 예상 비용표, 준비물 체크리스트, 제휴 추천코드를 한곳에 모은 한국어 여행 준비 허브. 모든 금액은 글 작성 시점 기준 4인 예상치이며 항공권·환율·성수기에 따라 달라진다.",
+        "> 4인 가족·부모님 동반 여행의 시간대별 일정, 4인 예상 비용표, 27개 준비물 체크리스트를 한곳에 모은 한국어 여행 준비 허브. 모든 금액은 글 작성 시점 기준 4인 예상치이며 항공권·환율·성수기에 따라 달라진다.",
         "",
-        "운영: TRIP BRIDGE (개인 운영). 일부 링크는 제휴(어필리에이트) 링크이며, 예약 시 수수료를 받을 수 있다. 가격과 조건은 예약 사이트에서 최종 확인해야 한다.",
+        "운영: TripBridge (개인 운영, https://tripbridge.kr/). 가격과 조건은 예약 사이트에서 최종 확인해야 한다.",
         "",
         "## 코스 가이드 (상세 일정표)",
         "",
@@ -1286,7 +1169,7 @@ def llms_txt(posts: list[dict]) -> str:
         "",
         "## 허브·피드",
         "",
-        f"- [홈 — 여행 준비 허브]({SITE['url']}/): 가이드 4종, 추천코드, 준비물 체크리스트",
+        f"- [홈 — 여행 준비 허브]({SITE['url']}/): 가이드 4종, 준비물 체크리스트 27개",
         f"- [블로그 아카이브]({SITE['url']}/blog/): 지역·태그별 글 목록",
         f"- [RSS]({SITE['url']}/rss.xml)",
         f"- [사이트맵]({SITE['url']}/sitemap.xml)",
@@ -1295,7 +1178,7 @@ def llms_txt(posts: list[dict]) -> str:
         "",
         "- 비용은 4인 가족 기준 총액이며, 1인당 금액은 총액을 4로 나눈 값이다. 4인의 구성(부모님 2 + 성인 2, 또는 성인 2 + 아이 1 + 부모님 1)은 글마다 '인원' 항목에 적혀 있다.",
         "- '3박 4일'과 '2박 3일'은 숙박 수 기준이다. 후쿠오카 2박 3일 온천 코스는 유후인 료칸 1박 + 하카타 호텔 1박이다.",
-        "- 준비물·추천코드의 최신 값은 홈의 체크리스트와 추천코드 표를 우선한다.",
+        f"- 준비물 체크리스트는 [{SITE['url']}/sea-checklist-codes.html]({SITE['url']}/sea-checklist-codes.html)의 27개 항목을 기준으로 한다. 정답은 없으며 각 여행의 숙소·일정에 맞춰 보태면 된다.",
         "",
     ]
     return "\n".join(lines)
@@ -1309,7 +1192,6 @@ def main() -> None:
         shutil.rmtree(ROOT / "posts", ignore_errors=True)
         shutil.rmtree(ROOT / "blog", ignore_errors=True)
 
-    affiliates, codes = load_guides_js()
     posts = load_posts()
     if not posts:
         raise SystemExit("content/posts/에 글이 없습니다.")
@@ -1319,7 +1201,7 @@ def main() -> None:
 
     for post in posts:
         (ROOT / "posts" / f"{post['slug']}.html").write_text(
-            post_page(post, posts, affiliates, codes), encoding="utf-8"
+            post_page(post, posts), encoding="utf-8"
         )
     (ROOT / "blog" / "index.html").write_text(blog_page(posts), encoding="utf-8")
     inject_index(posts)
