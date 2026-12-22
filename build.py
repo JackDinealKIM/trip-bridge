@@ -59,6 +59,23 @@ CATEGORIES = {
 }
 CATEGORY_ORDER = ["국내", "동남아", "해외"]
 
+# 내부 링크 클러스터링용 권역 (카테고리 3종을 국내 / 일본 / 동남아 / 기타 해외 4권역으로)
+REGION_ORDER = ["국내", "일본", "동남아", "기타 해외"]
+REGION_LABEL = {"국내": "국내", "일본": "일본", "동남아": "동남아", "기타 해외": "해외"}
+JAPAN_TAGS = {
+    "일본", "규슈", "후쿠오카", "오사카", "교토", "오키나와", "삿포로", "오타루", "나고야",
+    "시라카와고", "다카야마", "유후인", "벳부", "도쿄", "요코하마", "다카마쓰", "나오시마",
+    "가마쿠라", "에노시마", "마쓰야마", "나가사키", "하우스텐보스", "오카야마", "구라시키",
+    "히로시마", "미야지마", "시즈오카", "이즈", "구마모토", "아소", "가고시마", "이부스키",
+    "센다이", "마쓰시마", "미야기",
+}
+JAPAN_SLUG_WORDS = {
+    "fukuoka", "osaka", "kyoto", "okinawa", "sapporo", "otaru", "nagoya", "shirakawago",
+    "takayama", "yufuin", "beppu", "tokyo", "yokohama", "takamatsu", "naoshima", "kamakura",
+    "enoshima", "matsuyama", "nagasaki", "huistenbosch", "okayama", "kurashiki", "hiroshima",
+    "miyajima", "shizuoka", "izu", "kumamoto", "aso", "kagoshima", "ibusuki", "sendai", "matsushima",
+}
+
 # data/guides.js의 카드와 같은 순서·내용. (관련 글·llms.txt·사이트맵에 사용)
 GUIDE_INDEX = [
     {
@@ -219,7 +236,7 @@ class Markdown:
             alt, src = match.group(1), match.group(2)
             return (
                 f'<img src="{esc(self.resolve_url(src))}" alt="{alt}" '
-                f'loading="lazy" width="1200" height="800">'
+                f'loading="lazy" decoding="async" width="1200" height="800">'
             )
 
         s = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", image, s)
@@ -598,35 +615,68 @@ def breadcrumb_ld(items: list[tuple[str, str]]) -> dict:
 # --------------------------------------------------------------------------- #
 # post page
 # --------------------------------------------------------------------------- #
-def related_items(post: dict, posts: list[dict], limit: int = 3) -> list[dict]:
-    scored: list[tuple[int, dict]] = []
-    for other in posts:
-        if other["slug"] == post["slug"]:
+def post_region(post: dict) -> str:
+    """국내 / 일본 / 동남아 / 기타 해외 4권역 중 하나.
+
+    frontmatter에 `region`이 있으면 그 값을 따르고, 없으면 category와
+    태그·슬러그(일본 도시)로 판단한다.
+    """
+    explicit = str(post.get("region") or "").strip()
+    if explicit in REGION_ORDER:
+        return explicit
+    if post["category"] in ("국내", "동남아"):
+        return post["category"]
+    tags = set(post.get("tags") or [])
+    slug_words = set(re.split(r"[-_]", post["slug"]))
+    if tags & JAPAN_TAGS or slug_words & JAPAN_SLUG_WORDS:
+        return "일본"
+    return "기타 해외"
+
+
+def body_link_stems(post: dict) -> set[str]:
+    """본문 마크다운에 이미 걸린 내부 링크(.html)의 파일명(확장자 제외)."""
+    stems = set()
+    for target in re.findall(r"\]\(([^)\s]+\.html)\)", post.get("body", "")):
+        stems.add(re.split(r"[/\\]", target)[-1][:-5])
+    return stems
+
+
+def related_items(post: dict, posts: list[dict], limit: int = 4) -> list[dict]:
+    """같은 권역(국내 / 일본 / 동남아 / 기타 해외) 글을 우선해 관련 글 3~4편을 고른다.
+
+    - 같은 권역 글을 먼저 채우고, 부족할 때만 다른 권역으로 보충한다.
+    - 태그가 겹칠수록, 최신 글일수록 앞에 둔다.
+    - 본문에 이미 링크한 글은 같은 권역의 다른 글이 있으면 뒤로 미룬다(중복 링크 방지).
+    - 같은 글이 두 번 들어가지 않는다.
+    """
+    region = post_region(post)
+    linked = body_link_stems(post)
+    post_tags = set(post["tags"])
+    scored: list[tuple[int, int, dict]] = []
+    seen: set[str] = set()
+    for order, other in enumerate(posts):
+        if other["slug"] == post["slug"] or other["slug"] in seen:
             continue
+        seen.add(other["slug"])
         score = 0
+        if post_region(other) == region:
+            score += 1000
+        score += len(post_tags & set(other["tags"])) * 5
         if other["category"] == post["category"]:
-            score += 3
-        score += len(set(other["tags"]) & set(post["tags"]))
-        scored.append((score, {
+            score += 2
+        if other["slug"] in linked:
+            score -= 500
+        scored.append((score, -order, {
             "url": other["url"],
             "title": other["title"],
             "desc": other["description"],
             "image": other["image"],
             "image_alt": other.get("image_alt", ""),
-            "meta": f"{other['category']} · {other['reading_time']}분",
+            "meta": f"{REGION_LABEL[post_region(other)]} · {other['reading_time']}분",
+            "region": post_region(other),
         }))
-    for guide in GUIDE_INDEX:
-        score = 3 if post["category"] in guide["categories"] else 0
-        scored.append((score, {
-            "url": guide["url"],
-            "title": guide["title"],
-            "desc": guide["desc"],
-            "image": guide["image"],
-            "image_alt": guide["image_alt"],
-            "meta": guide["meta"],
-        }))
-    scored.sort(key=lambda pair: pair[0], reverse=True)
-    return [item for _, item in scored[:limit]]
+    scored.sort(key=lambda row: (row[0], row[1]), reverse=True)
+    return [item for _, _, item in scored[:limit]]
 
 
 def post_page(post: dict, posts: list[dict]) -> str:
@@ -692,8 +742,8 @@ def post_page(post: dict, posts: list[dict]) -> str:
     )
 
     related = "".join(
-        f'<a class="related-card" href="{esc(base + item["url"])}">'
-        f'<img src="{esc(base + item["image"])}" alt="{esc(item["image_alt"])}" loading="lazy" width="800" height="500">'
+        f'<a class="related-card" href="{esc(base + item["url"])}" data-region="{esc(item["region"])}">'
+        f'<img src="{esc(base + item["image"])}" alt="{esc(item["image_alt"])}" loading="lazy" decoding="async" width="800" height="500">'
         f'<p class="r-region">{esc(item["meta"])}</p>'
         f'<h3>{esc(item["title"])}</h3></a>'
         for item in related_items(post, posts)
@@ -799,7 +849,7 @@ def post_page(post: dict, posts: list[dict]) -> str:
     </header>
 
     <figure class="post-figure">
-      <img src="{base}{esc(hero_image)}" alt="{esc(post.get('image_alt', ''))}" width="1536" height="1024" fetchpriority="high">
+      <img src="{base}{esc(hero_image)}" alt="{esc(post.get('image_alt', ''))}" width="1536" height="1024" fetchpriority="high" decoding="async">
     </figure>
 
     <dl class="summary-strip">{summary}</dl>
@@ -838,14 +888,14 @@ def post_page(post: dict, posts: list[dict]) -> str:
     <section class="related" aria-labelledby="related-title">
       <p class="kicker"><span class="n">Next</span> Related</p>
       <h2 class="h2" id="related-title">이 글과 함께 보면 좋은 글</h2>
-      <div class="related-grid">{related}</div>
+      <div class="related-grid related-grid--4">{related}</div>
     </section>
   </div>
 </main>
 
 {footer(base)}
 <div data-live class="sr-only" role="status" aria-live="polite"></div>
-<script src="{base}data/guides.js"></script>
+<script src="{base}data/guides.js" defer></script>
 <script src="{base}assets/js/app.js" defer></script>
 <script src="{base}assets/js/blog.js" defer></script>
 </body>
@@ -862,7 +912,7 @@ def post_card(post: dict, base: str) -> str:
     chips = "".join(f'<span class="tag">#{esc(t)}</span>' for t in post["tags"][:2])
     return f'''<article class="post-card" data-category="{cat['id']}" data-tags="{esc(tags)}">
             <a class="post-card__media" href="{base}{esc(post['url'])}" tabindex="-1" aria-hidden="true">
-              <img src="{base}{esc(post['image'])}" alt="{esc(post.get('image_alt', ''))}" loading="lazy" width="800" height="500">
+              <img src="{base}{esc(post['image'])}" alt="{esc(post.get('image_alt', ''))}" loading="lazy" decoding="async" width="800" height="500">
             </a>
             <div class="post-card__body">
               <p class="post-card__meta"><span>{esc(cat['label'])}</span><time datetime="{post['date_iso']}">{esc(post['date_iso'].replace('-', '.'))}</time><span>{esc(post['reading_time'])}분</span></p>
@@ -898,7 +948,7 @@ def blog_page(posts: list[dict]) -> str:
 
     guides = "".join(
         f'<a class="guide-mini" href="{base}{esc(g["url"])}">'
-        f'<img src="{base}{esc(g["image"])}" alt="{esc(g["image_alt"])}" loading="lazy" width="400" height="250">'
+        f'<img src="{base}{esc(g["image"])}" alt="{esc(g["image_alt"])}" loading="lazy" decoding="async" width="400" height="250">'
         f'<span class="guide-mini__meta">{esc(g["meta"])}</span>'
         f'<strong>{esc(g["title"])}</strong></a>'
         for g in GUIDE_INDEX
@@ -1035,7 +1085,7 @@ def blog_page(posts: list[dict]) -> str:
 
 {footer(base)}
 <div data-live class="sr-only" role="status" aria-live="polite"></div>
-<script src="{base}data/guides.js"></script>
+<script src="{base}data/guides.js" defer></script>
 <script src="{base}assets/js/app.js" defer></script>
 <script src="{base}assets/js/blog.js" defer></script>
 </body>

@@ -119,6 +119,28 @@ git push origin main
 GitHub Pages가 main 브랜치를 자동 반영합니다(1~2분 소요).
 배포 후 `/`, `/blog/`, 새 글 URL, `/sitemap.xml`, `/rss.xml`, `/llms.txt`가 200인지 확인하세요.
 
+## IndexNow (새 글 색인 알림)
+
+- 키 파일: `5d91b4580418c877fd427a3beff5afb1.txt` (32자리 16진수, 내용은 키 문자열만). 루트에서 지우거나 이름을 바꾸지 않습니다.
+- 새 글 발행 후 `https://api.indexnow.org/IndexNow`에 JSON POST:
+
+```json
+{
+  "host": "tripbridge.kr",
+  "key": "5d91b4580418c877fd427a3beff5afb1",
+  "keyLocation": "https://tripbridge.kr/5d91b4580418c877fd427a3beff5afb1.txt",
+  "urlList": ["https://tripbridge.kr/posts/<slug>.html"]
+}
+```
+
+- 응답 코드 200(접수) 또는 202(검증 대기)이면 정상입니다.
+
+## 내부 링크 (권역 클러스터링)
+
+- 글 하단 "이 글과 함께 보면 좋은 글"은 `build.py`의 `post_region()`이 정한 4권역(국내 / 일본 / 동남아 / 기타 해외) 안에서 4편을 자동으로 고릅니다.
+- 해외 글은 frontmatter `region: 일본`(선택) 또는 태그·슬러그의 일본 지명으로 일본/기타 해외를 나눕니다.
+- 본문에 이미 링크한 글은 같은 권역의 다른 글이 있으면 뒤로 미룹니다.
+
 ## SEO / AEO / GEO
 
 - 글마다 `BlogPosting` + `BreadcrumbList` + `FAQPage` JSON-LD, canonical, OG/Twitter 카드

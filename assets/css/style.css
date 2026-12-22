@@ -514,6 +514,7 @@ table { border-collapse: collapse; }
 /* ---------- Related ---------- */
 .related { border-top: 1px solid var(--line-strong); padding-top: clamp(36px, 5vw, 56px); margin-top: clamp(48px, 6vw, 72px); }
 .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
+.related-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .related-card { display: block; }
 .related-card img { aspect-ratio: 16 / 10; width: 100%; object-fit: cover; border-radius: var(--r); }
 .related-card .r-region { font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ocean); font-weight: 650; margin: 14px 0 6px; }
@@ -549,6 +550,7 @@ table { border-collapse: collapse; }
 @media (max-width: 1080px) {
   .with-aside { grid-template-columns: minmax(0, 1fr) 280px; gap: 36px; }
   .costbars { grid-template-columns: 1fr; }
+  .related-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 900px) {
