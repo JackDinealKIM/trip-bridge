@@ -30,7 +30,7 @@ import json
 import re
 import shutil
 import sys
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from email.utils import format_datetime
 from pathlib import Path
 from urllib.parse import quote
@@ -128,7 +128,58 @@ def esc(value: object) -> str:
 
 
 def url_abs(path: str) -> str:
-    return f"{SITE['url']}/{quote(path.lstrip('/'))}"
+    """사이트 절대 URL. 조각(#앵커)은 %23으로 인코딩하지 않고 그대로 붙인다."""
+    base, sep, fragment = path.lstrip("/").partition("#")
+    out = f"{SITE['url']}/{quote(base)}"
+    if sep:
+        out += "#" + quote(fragment)
+    return out
+
+
+TITLE_MAX = 60
+DESC_MAX = 155
+KST = timezone(timedelta(hours=9))
+
+
+def clip_at_boundary(text: str, limit: int) -> str:
+    """제목·설명이 길 때 단어/구분자 경계에서 limit자 안쪽으로 자른다."""
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    for sep in ("·", " ", ",", "&"):
+        idx = cut.rfind(sep)
+        if idx >= limit // 2:
+            return cut[:idx].rstrip(" ·,&")
+    return cut.rstrip(" ·,&")
+
+
+def post_meta_title(post: dict) -> str:
+    """검색결과 <title>. frontmatter seo_title이 있으면 우선 사용하고, 없으면 60자 안쪽으로 맞춘다."""
+    explicit = str(post.get("seo_title") or "").strip()
+    if explicit:
+        return explicit
+    full = f"{post['title']} | TripBridge"
+    if len(full) <= TITLE_MAX:
+        return full
+    if len(post["title"]) <= TITLE_MAX:
+        return post["title"]
+    suffix = " | TripBridge"
+    return clip_at_boundary(post["title"], TITLE_MAX - len(suffix)) + suffix
+
+
+def post_meta_description(post: dict) -> str:
+    """검색결과 meta description. frontmatter meta_description이 있으면 우선 사용하고, 없으면 155자 안쪽으로 맞춘다."""
+    explicit = str(post.get("meta_description") or "").strip()
+    if explicit:
+        return explicit
+    desc = str(post["description"]).strip()
+    if len(desc) <= DESC_MAX:
+        return desc
+    cut = desc[:DESC_MAX]
+    for end in (cut.rfind("다."), cut.rfind("요."), cut.rfind(". ")):
+        if end >= DESC_MAX // 2:
+            return cut[: end + 1].strip()
+    return clip_at_boundary(desc, DESC_MAX - 1) + "…"
 
 
 def iso_day(value) -> str:
@@ -192,6 +243,8 @@ def load_posts() -> list[dict]:
         post["url"] = f"posts/{post['slug']}.html"
         post["abs_url"] = url_abs(post["url"])
         post["word_count"] = len(re.sub(r"[#>*`|\-]", " ", post["body"]).split())
+        post["meta_title"] = post_meta_title(post)
+        post["meta_description"] = post_meta_description(post)
         posts.append(post)
     posts.sort(key=lambda p: (p["date_iso"], p["slug"]), reverse=True)
     return posts
@@ -805,8 +858,8 @@ def post_page(post: dict, posts: list[dict]) -> str:
 
     page_head = head(
         base=base,
-        title=f"{post['title']} | TripBridge",
-        description=post["description"],
+        title=post["meta_title"],
+        description=post["meta_description"],
         canonical=post["abs_url"],
         og_image=url_abs(og_image),
         og_type="article",
@@ -996,9 +1049,8 @@ def blog_page(posts: list[dict]) -> str:
         base=base,
         title=f"여행 준비 노트 — 4인 가족 여행 일정·비용표 {len(posts)}편 | TripBridge",
         description=(
-            "국내·동남아·해외 4인 가족 여행의 시간대별 일정과 예상 비용표를 정리한 블로그 "
-            f"{len(posts)}편. 최신 글: {posts[0]['title']}, {posts[1]['title'] if len(posts) > 1 else ''}"
-            "."
+            f"국내·동남아·해외 4인 가족 여행의 시간대별 일정과 4인 예상 비용표를 정리한 블로그 {len(posts)}편. "
+            "아이·부모님 동반 여행 코스와 준비물을 지역별로 모았습니다."
         ),
         canonical=url_abs("blog/"),
         og_image=url_abs(posts[0].get("og_image", posts[0]["image"])),
@@ -1167,13 +1219,17 @@ def sitemap(posts: list[dict]) -> str:
 
 def rss(posts: list[dict]) -> str:
     items = []
+    now_kst = datetime.now(KST)
     for post in posts:
         try:
+            # 매일 11:00 KST 자동 발행 기준. 빌드 시각이 더 이르면 빌드 시각으로 둔다(미래 pubDate 금지).
             dt = datetime.fromisoformat(post["date_iso"]).replace(
-                hour=9, tzinfo=timezone.utc
+                hour=11, minute=0, second=0, microsecond=0, tzinfo=KST
             )
+            if dt > now_kst:
+                dt = now_kst
         except ValueError:
-            dt = datetime.now(timezone.utc)
+            dt = now_kst
         items.append(
             "    <item>\n"
             f"      <title>{xml_escape(post['title'])}</title>\n"
@@ -1193,7 +1249,7 @@ def rss(posts: list[dict]) -> str:
         f"    <link>{SITE['url']}/blog/</link>\n"
         "    <description>4인 가족·부모님 동반 여행의 일정과 예상 비용표</description>\n"
         "    <language>ko-KR</language>\n"
-        f"    <lastBuildDate>{format_datetime(datetime.fromisoformat(updated).replace(hour=9, tzinfo=timezone.utc))}</lastBuildDate>\n"
+        f"    <lastBuildDate>{format_datetime(datetime.fromisoformat(updated).replace(hour=11, minute=0, second=0, microsecond=0, tzinfo=KST))}</lastBuildDate>\n"
         f'    <atom:link href="{SITE["url"]}/rss.xml" rel="self" type="application/rss+xml"/>\n'
         + "\n".join(items)
         + "\n  </channel>\n</rss>\n"
@@ -1264,6 +1320,12 @@ def main() -> None:
     (ROOT / "llms.txt").write_text(llms_txt(posts), encoding="utf-8")
 
     print(f"built {len(posts)} posts")
+    long_titles = [p["slug"] for p in posts if len(p["meta_title"]) > TITLE_MAX]
+    long_descs = [p["slug"] for p in posts if len(p["meta_description"]) > DESC_MAX]
+    if long_titles:
+        print(f"  WARN title > {TITLE_MAX}: {len(long_titles)} -> {', '.join(long_titles[:5])}")
+    if long_descs:
+        print(f"  WARN description > {DESC_MAX}: {len(long_descs)} -> {', '.join(long_descs[:5])}")
     for post in posts:
         print(f"  posts/{post['slug']}.html  ({post['title']})")
     print("  blog/index.html")

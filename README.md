@@ -33,7 +33,9 @@
 ```yaml
 ---
 title: "글 제목"
+seo_title: "검색결과 제목 — 60자 이내(선택, 없으면 title에서 자동 축약)"
 description: "검색 결과·OG에 쓰이는 1~2문장 (80~150자)"
+meta_description: "검색결과 설명 — 155자 이내(선택, 없으면 description을 자동 축약)"
 date: 2026-11-28
 updated: 2026-11-28          # 선택
 category: 동남아             # 국내 | 동남아 | 해외
@@ -145,7 +147,8 @@ GitHub Pages가 main 브랜치를 자동 반영합니다(1~2분 소요).
 
 - 글마다 `BlogPosting` + `BreadcrumbList` + `FAQPage` JSON-LD, canonical, OG/Twitter 카드
 - 3줄 요약(AEO) 박스, 목차, 표, FAQ 접기
-- 메인·상세 가이드 4종에도 고유 title/description, canonical, OG, JSON-LD(WebSite·TravelGuide·Article·HowTo·FAQPage)
+- 메인·상세 가이드 4종에도 고유 title/description, canonical, OG, JSON-LD(WebSite·TravelGuide·Article·FAQPage)
+- 검색결과 `<title>`은 60자, meta description은 155자 안쪽으로 유지합니다(`seo_title`/`meta_description` 우선, 없으면 빌드가 경계에서 축약·경고).
 - `sitemap.xml`, `rss.xml`, `llms.txt`(AI 검색엔진용 구조화 인덱스) 자동 생성
 - `robots.txt`는 전체 허용 + 사이트맵 주소 (`https://tripbridge.kr/sitemap.xml`)
 - 도메인: `https://tripbridge.kr/` (CNAME), 모든 canonical·OG·JSON-LD·피드 URL이 같은 도메인 기준
