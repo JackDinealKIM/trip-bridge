@@ -35,6 +35,38 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://tripbridge.kr/#organization",
+  "name": "트립브릿지(TripBridge)",
+  "alternateName": [
+    "TripBridge",
+    "트립브릿지"
+  ],
+  "url": "https://tripbridge.kr/",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://tripbridge.kr/assets/icon-512.png",
+    "width": 512,
+    "height": 512
+  },
+  "email": "longsnake.kr@gmail.com",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "email": "longsnake.kr@gmail.com",
+    "url": "https://tripbridge.kr/contact.html",
+    "availableLanguage": "ko"
+  },
+  "sameAs": [
+    "https://quicktool.kr/",
+    "https://local.quicktool.kr/",
+    "https://tripbridge.kr/rss.xml"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
   "@type": "BlogPosting",
   "mainEntityOfPage": {
     "@type": "WebPage",
@@ -49,15 +81,22 @@
   "dateModified": "2026-12-13",
   "author": {
     "@type": "Organization",
-    "name": "TripBridge",
-    "url": "https://tripbridge.kr/"
+    "@id": "https://tripbridge.kr/#organization",
+    "name": "트립브릿지(TripBridge)",
+    "url": "https://tripbridge.kr/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://tripbridge.kr/assets/icon-512.png"
+    }
   },
   "publisher": {
     "@type": "Organization",
-    "name": "TripBridge",
+    "@id": "https://tripbridge.kr/#organization",
+    "name": "트립브릿지(TripBridge)",
+    "url": "https://tripbridge.kr/",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://tripbridge.kr/assets/images/og-danang-beach.jpg"
+      "url": "https://tripbridge.kr/assets/icon-512.png"
     }
   },
   "articleSection": "해외",
@@ -82,7 +121,15 @@
       "@type": "Thing",
       "name": "2박3일"
     }
-  ]
+  ],
+  "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+      ".aeo__title",
+      ".aeo__list",
+      "h1"
+    ]
+  }
 }
 </script>
 <script type="application/ld+json">
@@ -369,12 +416,15 @@
         <a href="../sea-checklist-codes.html">준비물 체크리스트</a>
         <a href="../index.html#guides">전체 가이드</a>
         <a href="../rss.xml">RSS</a>
+        <a href="../about.html">트립브릿지 소개</a>
+        <a href="../contact.html">문의·정보 제보</a>
+        <a href="../privacy.html">개인정보 처리방침</a>
       </nav>
     </div>
     <p class="footer-disclaimer">표시된 비용은 각 글 작성 시점 기준 4인 가족 예상치이며, 항공권·환율·성수기에 따라 달라질 수 있습니다.</p>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> TripBridge. All rights reserved.</span>
-      <span>트립브릿지 · 여행 준비 허브</span>
+      <span>트립브릿지 · 여행 준비 허브 · <a href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a></span>
     </div>
   </div>
 </footer>

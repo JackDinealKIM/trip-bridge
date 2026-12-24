@@ -29,21 +29,73 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://tripbridge.kr/#organization",
+      "name": "트립브릿지(TripBridge)",
+      "alternateName": [
+        "TripBridge",
+        "트립브릿지"
+      ],
+      "url": "https://tripbridge.kr/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://tripbridge.kr/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "email": "longsnake.kr@gmail.com",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "longsnake.kr@gmail.com",
+        "url": "https://tripbridge.kr/contact.html",
+        "availableLanguage": "ko"
+      },
+      "sameAs": [
+        "https://quicktool.kr/",
+        "https://local.quicktool.kr/",
+        "https://tripbridge.kr/rss.xml"
+      ]
+    },
+    {
       "@type": "Article",
       "headline": "4인 가족 환갑·효도여행 비용 비교 — 다낭 vs 나트랑 vs 후쿠오카",
       "description": "3박 4일 4인 기준 항공·숙소·식비·투어 비용 비교",
       "image": "https://tripbridge.kr/assets/images/nhatrang.webp",
       "url": "https://tripbridge.kr/family-60th-budget.html",
-      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://tripbridge.kr/family-60th-budget.html" },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://tripbridge.kr/family-60th-budget.html"
+      },
       "inLanguage": "ko-KR",
       "datePublished": "2026-11-28",
-      "dateModified": "2026-12-21",
-      "author": { "@type": "Organization", "name": "TripBridge" },
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://tripbridge.kr/#organization",
+        "name": "트립브릿지(TripBridge)",
+        "url": "https://tripbridge.kr/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://tripbridge.kr/assets/icon-512.png"
+        }
+      },
       "publisher": {
         "@type": "Organization",
-        "name": "TripBridge",
+        "@id": "https://tripbridge.kr/#organization",
+        "name": "트립브릿지(TripBridge)",
         "url": "https://tripbridge.kr/",
-        "logo": { "@type": "ImageObject", "url": "https://tripbridge.kr/assets/images/og-danang-beach.jpg" }
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://tripbridge.kr/assets/icon-512.png"
+        }
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          ".lede",
+          "h1"
+        ]
       }
     },
     {
@@ -52,17 +104,26 @@
         {
           "@type": "Question",
           "name": "환갑여행 4인 3박 4일 총액은 어디가 가장 저렴한가요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "2026년 11월 검색 기준 나트랑이 368만원으로 가장 낮습니다. 다낭 390만원, 후쿠오카 380만원으로 세 곳의 차이는 최대 22만원(1인당 5만원 안팎)입니다." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 11월 검색 기준 나트랑이 368만원으로 가장 낮습니다. 다낭 390만원, 후쿠오카 380만원으로 세 곳의 차이는 최대 22만원(1인당 5만원 안팎)입니다."
+          }
         },
         {
           "@type": "Question",
           "name": "부모님이 걷기 힘드시면 어디를 추천하나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "다낭입니다. 리조트 앞이 바로 바다이고 이동은 전부 차량이며, 바나힐은 케이블카로 올라갑니다. 하루 걷는 시간이 2시간 안쪽입니다." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "다낭입니다. 리조트 앞이 바로 바다이고 이동은 전부 차량이며, 바나힐은 케이블카로 올라갑니다. 하루 걷는 시간이 2시간 안쪽입니다."
+          }
         },
         {
           "@type": "Question",
           "name": "후쿠오카는 왜 숙소·식비가 높나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "4인실 숙소가 적어 2객실로 잡아야 하는 경우가 많고 식비가 다낭보다 높습니다. 대신 비행시간이 1시간 20분으로 짧습니다." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "4인실 숙소가 적어 2객실로 잡아야 하는 경우가 많고 식비가 다낭보다 높습니다. 대신 비행시간이 1시간 20분으로 짧습니다."
+          }
         }
       ]
     }
@@ -381,12 +442,15 @@
         <a href="sea-checklist-codes.html">준비물 체크리스트</a>
         <a href="index.html#guides">전체 가이드</a>
         <a href="rss.xml">RSS</a>
+        <a href="about.html">트립브릿지 소개</a>
+        <a href="contact.html">문의·정보 제보</a>
+        <a href="privacy.html">개인정보 처리방침</a>
       </nav>
     </div>
     <p class="footer-disclaimer">표시된 비용은 2026년 11월 기준 4인 가족 예상치이며, 항공권·환율·성수기에 따라 달라질 수 있습니다.</p>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> TripBridge. All rights reserved.</span>
-      <span>트립브릿지 · 여행 준비 허브</span>
+      <span>트립브릿지 · 여행 준비 허브 · <a href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a></span>
     </div>
   </div>
 </footer>

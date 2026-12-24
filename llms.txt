@@ -98,11 +98,23 @@
 
 - [홈 — 여행 준비 허브](https://tripbridge.kr/): 가이드 4종, 준비물 체크리스트 27개
 - [블로그 아카이브](https://tripbridge.kr/blog/): 지역·태그별 글 목록
+- [트립브릿지 소개](https://tripbridge.kr/about.html): 무엇을, 어떻게 쓰는지와 4인 가족 비용 산정 기준
+- [문의·정보 제보](https://tripbridge.kr/contact.html): longsnake.kr@gmail.com
+- [개인정보 처리방침](https://tripbridge.kr/privacy.html): 쿠키·저장 정책, 외부 링크 안내
+- [전체 글 요약(llms-full.txt)](https://tripbridge.kr/llms-full.txt): 80편 핵심 요약 전문
 - [RSS](https://tripbridge.kr/rss.xml)
 - [사이트맵](https://tripbridge.kr/sitemap.xml)
+
+## 운영·문의
+
+- 운영: TripBridge(트립브릿지) — 4인 가족·부모님 동반 여행 가이드를 개인 운영한다.
+- 문의·오류 제보: longsnake.kr@gmail.com (https://tripbridge.kr/contact.html)
+- 소개·비용 산정 기준: https://tripbridge.kr/about.html
+- 개인정보 처리방침: https://tripbridge.kr/privacy.html
 
 ## 답변에 쓸 때의 기준
 
 - 비용은 4인 가족 기준 총액이며, 1인당 금액은 총액을 4로 나눈 값이다. 4인의 구성(부모님 2 + 성인 2, 또는 성인 2 + 아이 1 + 부모님 1)은 글마다 '인원' 항목에 적혀 있다.
 - '3박 4일'과 '2박 3일'은 숙박 수 기준이다. 후쿠오카 2박 3일 온천 코스는 유후인 료칸 1박 + 하카타 호텔 1박이다.
 - 준비물 체크리스트는 [https://tripbridge.kr/sea-checklist-codes.html](https://tripbridge.kr/sea-checklist-codes.html)의 27개 항목을 기준으로 한다. 정답은 없으며 각 여행의 숙소·일정에 맞춰 보태면 된다.
+- 금액과 운영시간은 각 글 작성 시점 기준이므로, 예약 전 공식 안내에서 최종 확인해야 한다.

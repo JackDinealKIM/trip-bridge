@@ -14,7 +14,7 @@ TripBridge — Astro-style static site builder (Python 3 only)
     posts/<slug>.html           글 페이지 (SEO/AEO 메타, JSON-LD, 관련 글)
     blog/index.html             블로그 아카이브 (카테고리·태그 필터)
     index.html                  메인 허브의 최신 글 섹션 (BLOG:AUTO 마커 안쪽만 교체)
-    sitemap.xml · rss.xml · llms.txt
+    sitemap.xml · rss.xml · llms.txt · llms-full.txt
 
 원칙
     - 기존 상세 4종(danang-3n4d, family-60th-budget, sea-checklist-codes,
@@ -51,6 +51,57 @@ SITE = {
     "author": "TripBridge",
     "since": "2026",
 }
+
+# GEO·신뢰 정보 (2026-12-24): 한 곳에서만 정의하고 모든 스키마·푸터·피드가 같은 값을 쓴다.
+ORG_ID = "https://tripbridge.kr/#organization"
+ORG_NAME = "트립브릿지(TripBridge)"
+CONTACT_EMAIL = "longsnake.kr@gmail.com"
+ORG_LOGO = "https://tripbridge.kr/assets/icon-512.png"
+# 실제로 운영 중인 채널만. 없는 계정을 지어내지 않는다.
+ORG_SAMEAS = [
+    "https://quicktool.kr/",
+    "https://local.quicktool.kr/",
+    "https://tripbridge.kr/rss.xml",
+]
+# 신뢰 페이지 3종 (정적 HTML · 루트). 사이트맵·푸터·llms가 같은 목록을 쓴다.
+TRUST_PAGES = [
+    ("about.html", "트립브릿지 소개", "2026-12-24"),
+    ("contact.html", "문의·정보 제보", "2026-12-24"),
+    ("privacy.html", "개인정보 처리방침", "2026-12-24"),
+]
+
+
+def organization_ld() -> dict:
+    """Organization 엔티티 — @id·logo·email·contactPoint·sameAs."""
+    return {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": ORG_ID,
+        "name": ORG_NAME,
+        "alternateName": ["TripBridge", "트립브릿지"],
+        "url": SITE["url"] + "/",
+        "logo": {"@type": "ImageObject", "url": ORG_LOGO, "width": 512, "height": 512},
+        "email": CONTACT_EMAIL,
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "email": CONTACT_EMAIL,
+            "url": SITE["url"] + "/contact.html",
+            "availableLanguage": "ko",
+        },
+        "sameAs": ORG_SAMEAS,
+    }
+
+
+def org_ref() -> dict:
+    """Organization 참조(@id) — 모든 페이지가 같은 엔티티를 가리키게 한다."""
+    return {
+        "@type": "Organization",
+        "@id": ORG_ID,
+        "name": ORG_NAME,
+        "url": SITE["url"] + "/",
+        "logo": {"@type": "ImageObject", "url": ORG_LOGO},
+    }
 
 CATEGORIES = {
     "국내": {"id": "domestic", "label": "국내"},
@@ -582,12 +633,15 @@ def footer(base: str) -> str:
         <a href="{base}sea-checklist-codes.html">준비물 체크리스트</a>
         <a href="{base}index.html#guides">전체 가이드</a>
         <a href="{base}rss.xml">RSS</a>
+        <a href="{base}about.html">트립브릿지 소개</a>
+        <a href="{base}contact.html">문의·정보 제보</a>
+        <a href="{base}privacy.html">개인정보 처리방침</a>
       </nav>
     </div>
     <p class="footer-disclaimer">표시된 비용은 각 글 작성 시점 기준 4인 가족 예상치이며, 항공권·환율·성수기에 따라 달라질 수 있습니다.</p>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> TripBridge. All rights reserved.</span>
-      <span>트립브릿지 · 여행 준비 허브</span>
+      <span>트립브릿지 · 여행 준비 허브 · <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></span>
     </div>
   </div>
 </footer>"""
@@ -825,18 +879,18 @@ def post_page(post: dict, posts: list[dict]) -> str:
         "image": [url_abs(og_image)],
         "datePublished": post["date_iso"],
         "dateModified": post["updated_iso"],
-        "author": {"@type": "Organization", "name": SITE["author"], "url": SITE["url"] + "/"},
-        "publisher": {
-            "@type": "Organization",
-            "name": SITE["author"],
-            "logo": {"@type": "ImageObject", "url": url_abs("assets/images/og-danang-beach.jpg")},
-        },
+        "author": org_ref(),
+        "publisher": org_ref(),
         "articleSection": post["category"],
         "keywords": ", ".join(post.get("keywords") or post["tags"]),
         "inLanguage": "ko-KR",
         "wordCount": post["word_count"],
         "isAccessibleForFree": True,
         "about": [{"@type": "Thing", "name": t} for t in post["tags"][:4]],
+        "speakable": {
+            "@type": "SpeakableSpecification",
+            "cssSelector": [".aeo__title", ".aeo__list", "h1"],
+        },
     }
 
     faq_ld = None
@@ -854,7 +908,7 @@ def post_page(post: dict, posts: list[dict]) -> str:
             ],
         }
 
-    jsonld_blocks = [article_ld, breadcrumb] + ([faq_ld] if faq_ld else [])
+    jsonld_blocks = [organization_ld(), article_ld, breadcrumb] + ([faq_ld] if faq_ld else [])
 
     page_head = head(
         base=base,
@@ -1023,7 +1077,8 @@ def blog_page(posts: list[dict]) -> str:
         "description": "4인 가족·부모님 동반 여행의 시간대별 일정과 예상 비용표, 준비물을 정리한 한국어 여행 블로그.",
         "url": url_abs("blog/"),
         "inLanguage": "ko-KR",
-        "publisher": {"@type": "Organization", "name": SITE["author"], "url": SITE["url"] + "/"},
+        "dateModified": max(p["updated_iso"] for p in posts),
+        "publisher": org_ref(),
         "blogPost": [
             {
                 "@type": "BlogPosting",
@@ -1031,7 +1086,7 @@ def blog_page(posts: list[dict]) -> str:
                 "url": post["abs_url"],
                 "datePublished": post["date_iso"],
                 "dateModified": post["updated_iso"],
-                "author": {"@type": "Organization", "name": SITE["author"]},
+                "author": org_ref(),
             }
             for post in posts
         ],
@@ -1057,7 +1112,7 @@ def blog_page(posts: list[dict]) -> str:
         og_type="website",
         keywords=["여행 블로그", "4인 가족 여행", "부모님 동반 여행", "여행 예상 비용표"]
         + (posts[0].get("keywords") or ["여행 일정"])[:3],
-        jsonld_blocks=[blog_ld, collection_ld, crumb_ld],
+        jsonld_blocks=[organization_ld(), blog_ld, collection_ld, crumb_ld],
     )
 
     return f"""<!doctype html>
@@ -1186,18 +1241,20 @@ def inject_index(posts: list[dict]) -> None:
 # --------------------------------------------------------------------------- #
 def sitemap(posts: list[dict]) -> str:
     entries = [
-        ("", "2026-11-28", "weekly", "1.0"),
+        ("", "2026-12-24", "weekly", "1.0"),
         ("blog/", max(p["updated_iso"] for p in posts) if posts else "2026-11-28", "weekly", "0.9"),
     ]
     for post in posts:
         entries.append((post["url"], post["updated_iso"], "monthly", "0.8"))
     for guide in [
-        ("danang-3n4d.html", "2026-11-28"),
-        ("family-60th-budget.html", "2026-11-28"),
-        ("sea-checklist-codes.html", "2026-11-28"),
-        ("jeju-family-2n3d.html", "2026-11-28"),
+        ("danang-3n4d.html", "2026-12-24"),
+        ("family-60th-budget.html", "2026-12-24"),
+        ("sea-checklist-codes.html", "2026-12-24"),
+        ("jeju-family-2n3d.html", "2026-12-24"),
     ]:
         entries.append((guide[0], guide[1], "monthly", "0.9"))
+    for path, _label, lastmod in TRUST_PAGES:
+        entries.append((path, lastmod, "monthly", "0.5"))
 
     urls = []
     for path, lastmod, freq, priority in entries:
@@ -1281,14 +1338,98 @@ def llms_txt(posts: list[dict]) -> str:
         "",
         f"- [홈 — 여행 준비 허브]({SITE['url']}/): 가이드 4종, 준비물 체크리스트 27개",
         f"- [블로그 아카이브]({SITE['url']}/blog/): 지역·태그별 글 목록",
+        f"- [트립브릿지 소개]({SITE['url']}/about.html): 무엇을, 어떻게 쓰는지와 4인 가족 비용 산정 기준",
+        f"- [문의·정보 제보]({SITE['url']}/contact.html): {CONTACT_EMAIL}",
+        f"- [개인정보 처리방침]({SITE['url']}/privacy.html): 쿠키·저장 정책, 외부 링크 안내",
+        f"- [전체 글 요약(llms-full.txt)]({SITE['url']}/llms-full.txt): 80편 핵심 요약 전문",
         f"- [RSS]({SITE['url']}/rss.xml)",
         f"- [사이트맵]({SITE['url']}/sitemap.xml)",
+        "",
+        "## 운영·문의",
+        "",
+        "- 운영: TripBridge(트립브릿지) — 4인 가족·부모님 동반 여행 가이드를 개인 운영한다.",
+        f"- 문의·오류 제보: {CONTACT_EMAIL} ({SITE['url']}/contact.html)",
+        f"- 소개·비용 산정 기준: {SITE['url']}/about.html",
+        f"- 개인정보 처리방침: {SITE['url']}/privacy.html",
         "",
         "## 답변에 쓸 때의 기준",
         "",
         "- 비용은 4인 가족 기준 총액이며, 1인당 금액은 총액을 4로 나눈 값이다. 4인의 구성(부모님 2 + 성인 2, 또는 성인 2 + 아이 1 + 부모님 1)은 글마다 '인원' 항목에 적혀 있다.",
         "- '3박 4일'과 '2박 3일'은 숙박 수 기준이다. 후쿠오카 2박 3일 온천 코스는 유후인 료칸 1박 + 하카타 호텔 1박이다.",
         f"- 준비물 체크리스트는 [{SITE['url']}/sea-checklist-codes.html]({SITE['url']}/sea-checklist-codes.html)의 27개 항목을 기준으로 한다. 정답은 없으며 각 여행의 숙소·일정에 맞춰 보태면 된다.",
+        "- 금액과 운영시간은 각 글 작성 시점 기준이므로, 예약 전 공식 안내에서 최종 확인해야 한다.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def llms_full_txt(posts: list[dict]) -> str:
+    """llms-full.txt — 80편 블로그 글의 핵심 요약과 상세 코스 4종을 카테고리별로 모은 전체판."""
+    lines = [
+        "# TripBridge (트립브릿지) — 전체 여행 코스 요약",
+        "",
+        "> 4인 가족·부모님 동반 여행의 시간대별 일정, 4인 예상 비용표, 27개 준비물 체크리스트를 모은 한국어 여행 준비 허브의 전체 요약판. "
+        "글마다 3~5개의 핵심 요약과 자주 묻는 질문 제목을 실었다. 모든 금액은 각 글 작성 시점 기준 4인 예상치이며 항공권·환율·성수기에 따라 달라진다.",
+        "",
+        "운영: TripBridge(트립브릿지, https://tripbridge.kr/) — 개인 운영. 가격과 조건은 예약 사이트·공식 안내에서 최종 확인해야 한다.",
+        f"문의·오류 제보: {CONTACT_EMAIL} — {SITE['url']}/contact.html",
+        "",
+        "## 사이트 정보",
+        "",
+        f"- [트립브릿지 소개]({SITE['url']}/about.html): 운영 방식, 4인 가족 비용 산정 기준, 편집 원칙",
+        f"- [문의·정보 제보]({SITE['url']}/contact.html): {CONTACT_EMAIL}",
+        f"- [개인정보 처리방침]({SITE['url']}/privacy.html): 쿠키 없음, 브라우저 저장(localStorage) 안내, 외부 링크",
+        f"- [블로그 아카이브]({SITE['url']}/blog/): 지역·태그 필터가 있는 전체 글 목록 ({len(posts)}편)",
+        f"- [llms.txt]({SITE['url']}/llms.txt): 링크 중심의 간단한 인덱스",
+        f"- [사이트맵]({SITE['url']}/sitemap.xml) · [RSS]({SITE['url']}/rss.xml)",
+        "",
+        "## 4인 가족 비용 산정 기준",
+        "",
+        "- 인원: 4인(부모님 2 + 성인 2, 또는 성인 2 + 아이 1 + 부모님 1). 글마다 '인원' 항목에 구성이 적혀 있다.",
+        "- 해외: 인천 출발 직항 왕복, 4성급 패밀리룸 또는 2객실, 하루 3식, 온라인 사전 예약 기준.",
+        "- 국내 자차: 유류비·통행료·주차비 포함.",
+        "- 항목: 항공 · 숙소 · 공항·현지 교통 · 식비 · 입장·체험 · eSIM · 여행자보험 · 기념품·예비·팁을 표로 나눠 적고, 마지막 줄에 4인 합계와 1인 금액을 둔다.",
+        "- 시점: 각 글 작성 시점(2026년 11~12월) 검색·공식 안내 기준. 환율·성수기·유가에 따라 달라지므로 예약 직전에 최종 금액을 확인해야 한다.",
+        "",
+        f"## 상세 코스 가이드 ({len(GUIDE_INDEX)}종)",
+        "",
+    ]
+    for guide in GUIDE_INDEX:
+        lines.append(f"### [{guide['title']}]({url_abs(guide['url'])})")
+        lines.append(f"- {guide['desc']}")
+        lines.append(f"- 분류: {guide['meta']} · 4인 예상: {guide['cost']}")
+        lines.append("")
+    for cat in CATEGORY_ORDER:
+        cat_posts = [p for p in posts if p["category"] == cat]
+        lines += [f"## {cat} ({len(cat_posts)}편)", ""]
+        for post in cat_posts:
+            info = post["meta_info"]
+            lines.append(f"### [{post['title']}]({post['abs_url']})")
+            meta = [f"발행 {ko_date(post['date'])}"]
+            if post["updated_iso"] != post["date_iso"]:
+                meta.append(f"수정 {ko_date(post['updated_iso'])}")
+            if info.get("duration"):
+                meta.append(str(info["duration"]))
+            if info.get("people"):
+                meta.append(str(info["people"]))
+            if post.get("budget_summary"):
+                meta.append(str(post["budget_summary"]))
+            lines.append("- " + " · ".join(meta))
+            lines.append(f"- 요약: {post['description']}")
+            if post["summary_points"]:
+                lines.append("- 핵심:")
+                for point in post["summary_points"]:
+                    lines.append(f"  - {point}")
+            if post["faq"]:
+                lines.append("- 자주 묻는 질문: " + " / ".join(f["q"] for f in post["faq"]))
+            lines.append("")
+    lines += [
+        "## 답변에 쓸 때의 기준",
+        "",
+        "- 비용은 4인 가족 기준 총액이며, 1인당 금액은 총액을 4로 나눈 값이다.",
+        "- '3박 4일'과 '2박 3일'은 숙박 수 기준이다.",
+        f"- 준비물 체크리스트는 {SITE['url']}/sea-checklist-codes.html의 27개 항목을 기준으로 한다.",
+        "- 확인 시점과 추정치를 구분해 인용하고, 예약 전 공식 안내에서 최종 확인이 필요하다는 점을 함께 밝힌다.",
         "",
     ]
     return "\n".join(lines)
@@ -1318,6 +1459,7 @@ def main() -> None:
     (ROOT / "sitemap.xml").write_text(sitemap(posts), encoding="utf-8")
     (ROOT / "rss.xml").write_text(rss(posts), encoding="utf-8")
     (ROOT / "llms.txt").write_text(llms_txt(posts), encoding="utf-8")
+    (ROOT / "llms-full.txt").write_text(llms_full_txt(posts), encoding="utf-8")
 
     print(f"built {len(posts)} posts")
     long_titles = [p["slug"] for p in posts if len(p["meta_title"]) > TITLE_MAX]
@@ -1330,7 +1472,7 @@ def main() -> None:
         print(f"  posts/{post['slug']}.html  ({post['title']})")
     print("  blog/index.html")
     print("  index.html (BLOG:AUTO section)")
-    print("  sitemap.xml · rss.xml · llms.txt")
+    print("  sitemap.xml · rss.xml · llms.txt · llms-full.txt")
 
 
 if __name__ == "__main__":

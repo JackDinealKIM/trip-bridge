@@ -16,10 +16,13 @@
 | `family-60th-budget.html` | [가족·환갑] 다낭 vs 나트랑 vs 후쿠오카 4인 비용 비교 |
 | `sea-checklist-codes.html` | [준비물] 동남아·해외여행 전날 준비물 체크리스트 27개 (localStorage 저장) |
 | `jeju-family-2n3d.html` | [국내] 아이랑·부모님 동반 제주 2박 3일 & 예산표 |
+| `about.html` | 트립브릿지 소개 — 4인 가족 비용 산정 기준·편집 원칙 (정적 HTML) |
+| `contact.html` | 문의·정보 제보 — 이메일 `longsnake.kr@gmail.com` (정적 HTML) |
+| `privacy.html` | 개인정보 처리방침 — 쿠키·저장 정책, 외부 링크 (정적 HTML) |
 | `content/posts/*.md` | 블로그 글 원본 (YAML frontmatter + Markdown) |
 | `posts/*.html` | 빌드 결과 — 글 페이지 (직접 수정 금지) |
 | `blog/index.html` | 빌드 결과 — 블로그 아카이브 (직접 수정 금지) |
-| `sitemap.xml` · `rss.xml` · `llms.txt` | 빌드 결과 — 검색·AI 인덱스 (직접 수정 금지) |
+| `sitemap.xml` · `rss.xml` · `llms.txt` · `llms-full.txt` | 빌드 결과 — 검색·AI 인덱스 (직접 수정 금지) |
 | `build.py` | 정적 사이트 생성기 |
 | `data/guides.js` | 메인 코스 카드·지역/테마 필터·준비물 체크리스트 데이터 |
 | `assets/css/blog.css` | 글·아카이브 전용 스타일 (style.css 위에 얹음) |
@@ -119,7 +122,7 @@ git push origin main
 ```
 
 GitHub Pages가 main 브랜치를 자동 반영합니다(1~2분 소요).
-배포 후 `/`, `/blog/`, 새 글 URL, `/sitemap.xml`, `/rss.xml`, `/llms.txt`가 200인지 확인하세요.
+배포 후 `/`, `/blog/`, 새 글 URL, `/about.html`, `/contact.html`, `/privacy.html`, `/sitemap.xml`, `/rss.xml`, `/llms.txt`, `/llms-full.txt`가 200인지 확인하세요.
 
 ## IndexNow (새 글 색인 알림)
 
@@ -149,13 +152,15 @@ GitHub Pages가 main 브랜치를 자동 반영합니다(1~2분 소요).
 - 3줄 요약(AEO) 박스, 목차, 표, FAQ 접기
 - 메인·상세 가이드 4종에도 고유 title/description, canonical, OG, JSON-LD(WebSite·TravelGuide·Article·FAQPage)
 - 검색결과 `<title>`은 60자, meta description은 155자 안쪽으로 유지합니다(`seo_title`/`meta_description` 우선, 없으면 빌드가 경계에서 축약·경고).
-- `sitemap.xml`, `rss.xml`, `llms.txt`(AI 검색엔진용 구조화 인덱스) 자동 생성
+- `sitemap.xml`, `rss.xml`, `llms.txt`(AI 검색엔진용 구조화 인덱스), `llms-full.txt`(80편 핵심 요약 전문) 자동 생성
+- 모든 글·허브에 같은 `Organization` 엔티티(`@id: https://tripbridge.kr/#organization` · `logo` · `email` · `sameAs`: quicktool.kr, local.quicktool.kr, rss.xml)를 넣고, `BlogPosting`에는 `dateModified`·`speakable`을 둡니다.
+- 신뢰 페이지 3종(`about.html`·`contact.html`·`privacy.html`)은 푸터와 사이트맵에 연결합니다.
 - `robots.txt`는 전체 허용 + 사이트맵 주소 (`https://tripbridge.kr/sitemap.xml`)
 - 도메인: `https://tripbridge.kr/` (CNAME), 모든 canonical·OG·JSON-LD·피드 URL이 같은 도메인 기준
 
 ## 표기 원칙
 
 - 사이트 브랜드: `TripBridge (트립브릿지)`
-- 개인 이름·연락처·주소·개인 메일은 사이트에 표기하지 않습니다.
+- 개인 이름·전화번호·주소는 표기하지 않습니다. 연락은 브랜드 메일 `longsnake.kr@gmail.com`과 `contact.html`만 씁니다.
 - 비용은 2026년 11월 기준 4인 예상치이며, 변동 가능성을 각 페이지에 명시합니다.
-- 현재 광고·제휴 링크·임시 코드는 넣지 않습니다. 광고는 추후 별도로 검토합니다.
+- 현재 수수료가 붙는 링크·추천 코드는 넣지 않습니다. 수익화는 추후 별도로 검토합니다.
