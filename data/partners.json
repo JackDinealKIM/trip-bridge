@@ -1,0 +1,13 @@
+{
+  "enabled": false,
+  "version": 1,
+  "updated": "2026-12-25",
+  "note": "수익화 대기 스키마. enabled가 false이면 build.py는 아무것도 렌더링하지 않습니다. 실제 예약 파트너 링크를 연결할 때 enabled를 true로 바꾸고, 각 partner의 url을 채운 뒤 enabled도 true로 바꾸세요.",
+  "placements": ["post", "trip-check"],
+  "partners": [
+    { "id": "agoda", "name": "아고다", "kind": "숙소", "url": "", "enabled": false },
+    { "id": "klook", "name": "클룩", "kind": "액티비티·입장권", "url": "", "enabled": false },
+    { "id": "tripcom", "name": "트립닷컴", "kind": "항공·숙소", "url": "", "enabled": false },
+    { "id": "booking", "name": "부킹닷컴", "kind": "숙소", "url": "", "enabled": false }
+  ]
+}

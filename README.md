@@ -20,11 +20,15 @@
 | `contact.html` | 문의·정보 제보 — 이메일 `longsnake.kr@gmail.com` (정적 HTML) |
 | `privacy.html` | 개인정보 처리방침 — 쿠키·저장 정책, 외부 링크 (정적 HTML) |
 | `content/posts/*.md` | 블로그 글 원본 (YAML frontmatter + Markdown) |
-| `posts/*.html` | 빌드 결과 — 글 페이지 (직접 수정 금지) |
+| `posts/*.html` | 빌드 결과 — 글 페이지 (상단 5단계 퍼널·목적지 크럼 포함, 직접 수정 금지) |
 | `blog/index.html` | 빌드 결과 — 블로그 아카이브 (직접 수정 금지) |
+| `destinations/index.html` | 빌드 결과 — 목적지 허브 (4개 권역 + 도시 클러스터 + 예산별 빠른 진입 + 교차 탐색) |
+| `destinations/{domestic,japan,sea,other}/index.html` | 빌드 결과 — 권역 허브 4개 (도시 클러스터 + 전체 코스) |
+| `trip-check/index.html` | 빌드 결과 — 출발 D-7·취소·입국 점검 체크리스트 (권역 필터·D-day·localStorage) |
 | `sitemap.xml` · `rss.xml` · `llms.txt` · `llms-full.txt` | 빌드 결과 — 검색·AI 인덱스 (직접 수정 금지) |
 | `build.py` | 정적 사이트 생성기 |
 | `data/guides.js` | 메인 코스 카드·지역/테마 필터·준비물 체크리스트 데이터 |
+| `data/partners.json` | 수익화 대기 스키마 (`enabled: false`이면 아무것도 렌더링하지 않음) |
 | `assets/css/blog.css` | 글·아카이브 전용 스타일 (style.css 위에 얹음) |
 | `assets/js/blog.js` | 아카이브 필터, 읽기 진행률 |
 
@@ -86,9 +90,17 @@ meta:                        # 선택 — 상단 요약 스트립
 
 `data/guides.js`의 `checklist` 배열(5개 분류 27개 항목)을 고치면 `sea-checklist-codes.html`에 반영됩니다. 체크 상태는 브라우저 `localStorage`(`tripbridge.checklist.v1`)에 저장됩니다.
 
-### 3. 메인 최신 글 섹션
+### 3. 메인 최신 글 섹션 · 교차 탐색
 
-`index.html`의 `<!-- BLOG:AUTO:START -->` … `<!-- BLOG:AUTO:END -->` 사이는 빌드가 덮어씁니다. 마커 바깥은 직접 수정해도 됩니다.
+`index.html`의 `<!-- BLOG:AUTO:START -->` … `<!-- BLOG:AUTO:END -->`(최신 글 2편)와 `<!-- XFIND:AUTO:START -->` … `<!-- XFIND:AUTO:END -->`(교차 탐색 필터, 전체 글) 사이는 빌드가 덮어씁니다. 마커 바깥은 직접 수정해도 됩니다.
+
+### 4. 목적지 허브 · 클러스터 · 출발점검 (IA)
+
+- 권역은 `build.py`의 `post_region()`(국내 / 일본 / 동남아 / 기타 해외), 도시 클러스터는 `CITY_CLUSTERS`(태그 정확 매칭, 2편 이상만 노출)로 자동 생성됩니다. 새 글의 `category`·`tags`·`budget_summary`만 정확히 넣으면 `/destinations/`와 권역 허브, 클러스터, 교차 필터, `llms-full.txt`까지 자동 반영됩니다.
+- 모든 글 상단의 5단계 퍼널(`목적지·권역 → #itinerary → #budget → 준비물 27개 → /trip-check/`)은 `funnel_nav()`가 생성합니다. `#itinerary`·`#budget` 앵커는 본문 h2 제목에서 자동으로 찾아 붙입니다.
+- 교차 필터 체크박스는 태그(`부모님동반`·`아이동반`/`아이중심`)와 `budget_summary`의 만원 숫자로 동작합니다.
+- `/trip-check/` 항목은 `build.py`의 `TRIP_CHECK_GROUPS`에서 고칩니다. 체크는 localStorage(`tripbridge.tripcheck.v1`)에 저장됩니다.
+- 수익화를 켤 때만 `data/partners.json`의 `enabled`를 `true`로 바꾸고 각 `partners[].url`·`enabled`를 채웁니다. 꺼져 있으면 파트너 영역은 렌더링되지 않습니다.
 
 ## 이미지
 
@@ -140,11 +152,12 @@ GitHub Pages가 main 브랜치를 자동 반영합니다(1~2분 소요).
 
 - 응답 코드 200(접수) 또는 202(검증 대기)이면 정상입니다.
 
-## 내부 링크 (권역 클러스터링)
+## 내부 링크 (목적지 허브 · 권역 · 도시 클러스터)
 
-- 글 하단 "이 글과 함께 보면 좋은 글"은 `build.py`의 `post_region()`이 정한 4권역(국내 / 일본 / 동남아 / 기타 해외) 안에서 4편을 자동으로 고릅니다.
+- 글 경로: 크럼·`BreadcrumbList`·퍼널 1단계가 `홈 → /destinations/ → /destinations/{권역}/ → 글`로 이어집니다.
+- 도시 클러스터: `CITY_CLUSTERS`에 정의한 태그가 같은 글 2편 이상을 묶어 권역 허브와 글 사이드바에 노출합니다.
+- 글 하단 "이 글과 함께 보면 좋은 글"은 4권역 안에서 4편을 자동으로 고릅니다.
 - 해외 글은 frontmatter `region: 일본`(선택) 또는 태그·슬러그의 일본 지명으로 일본/기타 해외를 나눕니다.
-- 본문에 이미 링크한 글은 같은 권역의 다른 글이 있으면 뒤로 미룹니다.
 
 ## SEO / AEO / GEO
 

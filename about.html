@@ -62,7 +62,11 @@
       "name": "트립브릿지 소개 — 4인 가족 비용 기준과 편집 원칙",
       "description": "트립브릿지가 어떤 여행 가이드인지, 4인 가족 예상 비용을 어떤 기준으로 잡는지, 글을 쓰고 고치는 편집 원칙을 정리한 페이지",
       "inLanguage": "ko-KR",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-25",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [".lede", "h1"]
+      },
       "isPartOf": { "@id": "https://tripbridge.kr/#website" },
       "about": { "@id": "https://tripbridge.kr/#organization" },
       "publisher": { "@id": "https://tripbridge.kr/#organization" }
@@ -88,26 +92,29 @@
       <span class="brand__sub">트립브릿지</span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
-      <a href="index.html#guides">가이드</a>
+      <a href="destinations/">목적지</a>
       <a href="blog/index.html">블로그</a>
       <a href="family-60th-budget.html">비용표</a>
       <a href="sea-checklist-codes.html">준비물</a>
-      <a href="jeju-family-2n3d.html">제주</a>
+      <a href="trip-check/">출발점검</a>
     </nav>
     <div class="header-cta">
-      <a class="btn btn--primary btn--sm" href="blog/index.html">블로그 전체 보기</a>
+      <a class="btn btn--primary btn--sm" href="destinations/">목적지 찾기</a>
       <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu">
         <i></i><i></i><i></i>
       </button>
     </div>
   </div>
   <div class="mobile-menu" id="mobile-menu">
-    <a href="index.html#guides">가이드</a>
+    <a href="destinations/">목적지 허브</a>
+    <a href="destinations/domestic/">국내 코스</a>
+    <a href="destinations/japan/">일본 코스</a>
+    <a href="destinations/sea/">동남아 코스</a>
+    <a href="destinations/other/">중화권·기타 해외</a>
     <a href="blog/index.html">블로그 전체</a>
-    <a href="danang-3n4d.html">다낭 3박 4일</a>
     <a href="family-60th-budget.html">환갑여행 비용 비교</a>
     <a href="sea-checklist-codes.html">준비물 체크리스트</a>
-    <a href="jeju-family-2n3d.html">제주 2박 3일</a>
+    <a href="trip-check/">출발 D-7 점검</a>
     <a class="btn btn--primary btn--block" href="sea-checklist-codes.html">준비물 체크리스트 열기</a>
   </div>
 </header>
@@ -200,11 +207,13 @@
         <p>여행 동선, 4인 가족 예산, 27개 준비물 체크리스트를 한곳에 모은 여행 준비 허브입니다.</p>
       </div>
       <nav class="footer-nav" aria-label="사이트 맵">
+        <a href="destinations/">목적지 허브</a>
         <a href="blog/index.html">블로그</a>
-        <a href="danang-3n4d.html">다낭 3박 4일</a>
         <a href="family-60th-budget.html">환갑여행 비용 비교</a>
-        <a href="jeju-family-2n3d.html">제주 2박 3일</a>
         <a href="sea-checklist-codes.html">준비물 체크리스트</a>
+        <a href="trip-check/">출발 D-7 점검</a>
+        <a href="danang-3n4d.html">다낭 3박 4일</a>
+        <a href="jeju-family-2n3d.html">제주 2박 3일</a>
         <a href="index.html#guides">전체 가이드</a>
         <a href="rss.xml">RSS</a>
         <a href="about.html">트립브릿지 소개</a>
@@ -212,7 +221,7 @@
         <a href="privacy.html">개인정보 처리방침</a>
       </nav>
     </div>
-    <p class="footer-disclaimer">표시된 비용은 2026년 11월 기준 4인 가족 예상치이며, 항공권·환율·성수기에 따라 달라질 수 있습니다.</p>
+    <p class="footer-disclaimer">표시된 비용은 각 글 작성 시점 기준 4인 가족 예상치이며, 항공권·환율·성수기에 따라 달라질 수 있습니다.</p>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> TripBridge. All rights reserved.</span>
       <span>트립브릿지 · 여행 준비 허브 · <a href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a></span>

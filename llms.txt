@@ -99,12 +99,18 @@
 
 ## 허브·피드
 
-- [홈 — 여행 준비 허브](https://tripbridge.kr/): 가이드 4종, 준비물 체크리스트 27개
+- [홈 — 여행 준비 허브](https://tripbridge.kr/): 가이드 4종, 준비물 체크리스트 27개, 조건별 교차 검색
+- [목적지 허브](https://tripbridge.kr/destinations/): 국내·일본·동남아·기타 해외 4개 권역과 도시별 클러스터로 83편 코스 정리
+- [국내 목적지 허브](https://tripbridge.kr/destinations/domestic/): 주말 1박 2일·제주·부산 코스
+- [일본 목적지 허브](https://tripbridge.kr/destinations/japan/): 규슈·오사카·교토·도쿄·삿포로·호쿠리쿠 코스
+- [동남아 목적지 허브](https://tripbridge.kr/destinations/sea/): 베트남·태국·필리핀·말레이시아·인도네시아 코스
+- [중화권·기타 해외 허브](https://tripbridge.kr/destinations/other/): 대만·홍콩·마카오·괌 코스
+- [출발 D-7 점검표](https://tripbridge.kr/trip-check/): 항공·숙소 무료취소 마감, 입국신고(e-VOA·TDAC·VJW), 휴관일·환율 점검 (브라우저 저장)
 - [블로그 아카이브](https://tripbridge.kr/blog/): 지역·태그별 글 목록
 - [트립브릿지 소개](https://tripbridge.kr/about.html): 무엇을, 어떻게 쓰는지와 4인 가족 비용 산정 기준
 - [문의·정보 제보](https://tripbridge.kr/contact.html): longsnake.kr@gmail.com
 - [개인정보 처리방침](https://tripbridge.kr/privacy.html): 쿠키·저장 정책, 외부 링크 안내
-- [전체 글 요약(llms-full.txt)](https://tripbridge.kr/llms-full.txt): 80편 핵심 요약 전문
+- [전체 글 요약(llms-full.txt)](https://tripbridge.kr/llms-full.txt): 83편 핵심 요약 전문
 - [RSS](https://tripbridge.kr/rss.xml)
 - [사이트맵](https://tripbridge.kr/sitemap.xml)
 
