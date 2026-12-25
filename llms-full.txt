@@ -13,6 +13,11 @@
 - [목적지 허브](https://tripbridge.kr/destinations/): 국내·일본·동남아·기타 해외 4개 권역과 도시 클러스터 (24개)
 - [국내 허브](https://tripbridge.kr/destinations/domestic/) · [일본 허브](https://tripbridge.kr/destinations/japan/) · [동남아 허브](https://tripbridge.kr/destinations/sea/) · [중화권·기타 허브](https://tripbridge.kr/destinations/other/)
 - [출발 D-7 점검표](https://tripbridge.kr/trip-check/): 무료취소 마감, 입국신고, 휴관일, 환율 점검 체크리스트
+- [가족 캠핑장 가이드](https://tripbridge.kr/camping/): 한국관광공사 고캠핑 공공데이터 기반 전국 캠핑장·글램핑 — 지역·유형·편의시설 필터
+- [관광지 혼잡도 예측](https://tripbridge.kr/crowd-forecast/): 향후 30일 관광지 집중률(0~100) 예측, 이번 주말 한산한 관광지, 가장 한산한 날
+- [고속도로 휴게소 가이드](https://tripbridge.kr/rest-areas/): 한국도로공사 휴게소정보 — 노선·방향·편의시설 필터
+- [공항 혼잡도·운항](https://tripbridge.kr/airport-guide/): 국내선 공항 혼잡도, 인천공항 T1·T2 출국장 대기, 국내선 지연·결항 스냅샷(실시간 아님)
+- [2027 황금연휴 달력](https://quicktool.kr/local/holidays/): 2027년 공휴일·대체공휴일 (퀵툴즈 로컬)
 - [블로그 아카이브](https://tripbridge.kr/blog/): 지역·태그 필터가 있는 전체 글 목록 (83편)
 - [llms.txt](https://tripbridge.kr/llms.txt): 링크 중심의 간단한 인덱스
 - [사이트맵](https://tripbridge.kr/sitemap.xml) · [RSS](https://tripbridge.kr/rss.xml)

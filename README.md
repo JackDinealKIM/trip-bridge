@@ -25,6 +25,13 @@
 | `destinations/index.html` | 빌드 결과 — 목적지 허브 (4개 권역 + 도시 클러스터 + 예산별 빠른 진입 + 교차 탐색) |
 | `destinations/{domestic,japan,sea,other}/index.html` | 빌드 결과 — 권역 허브 4개 (도시 클러스터 + 전체 코스) |
 | `trip-check/index.html` | 빌드 결과 — 출발 D-7·취소·입국 점검 체크리스트 (권역 필터·D-day·localStorage) |
+| `camping/index.html` | 빌드 결과 — 전국 가족 캠핑장·글램핑 가이드 (고캠핑 15101933 · 지역·유형·편의시설 필터·공유) |
+| `crowd-forecast/index.html` | 빌드 결과 — 향후 30일 관광지 혼잡도 예측 (관광지 집중률 15128555 · 등급 필터·덜 붐비는 날) |
+| `rest-areas/index.html` | 빌드 결과 — 고속도로 휴게소 노선별 가이드 (휴게소정보 파일데이터 15025446 · 노선·방향·편의시설 필터) |
+| `airport-guide/index.html` | 빌드 결과 — 공항 혼잡도·운항 확인 허브 (KAC 15159598 · 인천 T1/T2 15148225·15161098 · 운항 15158625 스냅샷) |
+| `data/travel_live/*.json` | 여행 데이터 스냅샷 (`scripts/fetch_travel_data.py`가 생성 · 인증키는 `DATA_GO_KR_API_KEY` 환경변수로만 읽음) |
+| `scripts/fetch_travel_data.py` | 공공데이터포털 오픈 API 수집 스크립트 (일 1회 수동/예약 실행) |
+| `assets/css/travel-data.css` · `assets/js/travel-data.js` | 여행 데이터 허브 전용 스타일·필터 스크립트 |
 | `sitemap.xml` · `rss.xml` · `llms.txt` · `llms-full.txt` | 빌드 결과 — 검색·AI 인덱스 (직접 수정 금지) |
 | `build.py` | 정적 사이트 생성기 |
 | `data/guides.js` | 메인 코스 카드·지역/테마 필터·준비물 체크리스트 데이터 |
