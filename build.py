@@ -53,6 +53,20 @@ SITE = {
     "since": "2026",
 }
 
+# GA4 측정 (2026-12-29): 표준 gtag.js 직접 연동. GTM(GTM-55DH96DP)은 이중 수집 방지를 위해 넣지 않는다.
+# 모든 빌드 페이지 <head>에 head()가 이 스니펫을 한 번만 넣는다. 정적 페이지는 HTML에 직접 들어 있음.
+GA4_ID = "G-7KCHBQRJ99"
+GA4_TAG = (
+    "<!-- Google tag (gtag.js) -->\n"
+    f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA4_ID}"></script>\n'
+    "<script>\n"
+    "  window.dataLayer = window.dataLayer || [];\n"
+    "  function gtag(){dataLayer.push(arguments);}\n"
+    "  gtag('js', new Date());\n"
+    f"  gtag('config', '{GA4_ID}');\n"
+    "</script>"
+)
+
 # GEO·신뢰 정보 (2026-12-24): 한 곳에서만 정의하고 모든 스키마·푸터·피드가 같은 값을 쓴다.
 ORG_ID = "https://tripbridge.kr/#organization"
 ORG_NAME = "트립브릿지(TripBridge)"
@@ -815,7 +829,9 @@ def head(
 <link rel="stylesheet" href="{base}assets/css/style.css">
 <link rel="stylesheet" href="{base}assets/css/blog.css">
 {ld}
-{extra}"""
+{extra}
+{GA4_TAG}
+<script src="{base}assets/js/tb-analytics.js" defer></script>"""
 
 
 def breadcrumb_ld(items: list[tuple[str, str]]) -> dict:
@@ -3727,7 +3743,7 @@ def llms_txt(posts: list[dict]) -> str:
         f"- [블로그 아카이브]({SITE['url']}/blog/): 지역·태그별 글 목록",
         f"- [트립브릿지 소개]({SITE['url']}/about.html): 무엇을, 어떻게 쓰는지와 4인 가족 비용 산정 기준",
         f"- [문의·정보 제보]({SITE['url']}/contact.html): {CONTACT_EMAIL}",
-        f"- [개인정보 처리방침]({SITE['url']}/privacy.html): 쿠키·저장 정책, 외부 링크 안내",
+        f"- [개인정보 처리방침]({SITE['url']}/privacy.html): 쿠키·분석 도구(GA4)·저장 정책, 외부 링크 안내",
         f"- [전체 글 요약(llms-full.txt)]({SITE['url']}/llms-full.txt): {len(posts)}편 핵심 요약 전문",
         f"- [RSS]({SITE['url']}/rss.xml)",
         f"- [사이트맵]({SITE['url']}/sitemap.xml)",
@@ -3766,7 +3782,7 @@ def llms_full_txt(posts: list[dict], clusters: list[dict] | None = None) -> str:
         "",
         f"- [트립브릿지 소개]({SITE['url']}/about.html): 운영 방식, 4인 가족 비용 산정 기준, 편집 원칙",
         f"- [문의·정보 제보]({SITE['url']}/contact.html): {CONTACT_EMAIL}",
-        f"- [개인정보 처리방침]({SITE['url']}/privacy.html): 쿠키 없음, 브라우저 저장(localStorage) 안내, 외부 링크",
+        f"- [개인정보 처리방침]({SITE['url']}/privacy.html): Google Analytics 4 방문 통계, 쿠키 거부 방법, 브라우저 저장(localStorage) 안내",
         f"- [목적지 허브]({SITE['url']}/destinations/): 국내·일본·동남아·기타 해외 4개 권역과 도시 클러스터 ({len(clusters)}개)",
         f"- [국내 허브]({SITE['url']}/destinations/domestic/) · [일본 허브]({SITE['url']}/destinations/japan/) · [동남아 허브]({SITE['url']}/destinations/sea/) · [중화권·기타 허브]({SITE['url']}/destinations/other/)",
         f"- [출발 D-7 점검표]({SITE['url']}/trip-check/): 무료취소 마감, 입국신고, 휴관일, 환율 점검 체크리스트",

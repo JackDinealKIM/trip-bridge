@@ -9,7 +9,7 @@
 
 - [트립브릿지 소개](https://tripbridge.kr/about.html): 운영 방식, 4인 가족 비용 산정 기준, 편집 원칙
 - [문의·정보 제보](https://tripbridge.kr/contact.html): longsnake.kr@gmail.com
-- [개인정보 처리방침](https://tripbridge.kr/privacy.html): 쿠키 없음, 브라우저 저장(localStorage) 안내, 외부 링크
+- [개인정보 처리방침](https://tripbridge.kr/privacy.html): Google Analytics 4 방문 통계, 쿠키 거부 방법, 브라우저 저장(localStorage) 안내
 - [목적지 허브](https://tripbridge.kr/destinations/): 국내·일본·동남아·기타 해외 4개 권역과 도시 클러스터 (24개)
 - [국내 허브](https://tripbridge.kr/destinations/domestic/) · [일본 허브](https://tripbridge.kr/destinations/japan/) · [동남아 허브](https://tripbridge.kr/destinations/sea/) · [중화권·기타 허브](https://tripbridge.kr/destinations/other/)
 - [출발 D-7 점검표](https://tripbridge.kr/trip-check/): 무료취소 마감, 입국신고, 휴관일, 환율 점검 체크리스트

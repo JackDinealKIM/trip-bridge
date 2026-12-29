@@ -129,7 +129,7 @@
 - [블로그 아카이브](https://tripbridge.kr/blog/): 지역·태그별 글 목록
 - [트립브릿지 소개](https://tripbridge.kr/about.html): 무엇을, 어떻게 쓰는지와 4인 가족 비용 산정 기준
 - [문의·정보 제보](https://tripbridge.kr/contact.html): longsnake.kr@gmail.com
-- [개인정보 처리방침](https://tripbridge.kr/privacy.html): 쿠키·저장 정책, 외부 링크 안내
+- [개인정보 처리방침](https://tripbridge.kr/privacy.html): 쿠키·분석 도구(GA4)·저장 정책, 외부 링크 안내
 - [전체 글 요약(llms-full.txt)](https://tripbridge.kr/llms-full.txt): 98편 핵심 요약 전문
 - [RSS](https://tripbridge.kr/rss.xml)
 - [사이트맵](https://tripbridge.kr/sitemap.xml)
