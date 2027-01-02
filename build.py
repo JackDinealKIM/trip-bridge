@@ -2346,7 +2346,7 @@ def trip_check_page(posts: list[dict]) -> str:
 # --------------------------------------------------------------------------- #
 # 여행 데이터 (공공데이터 스냅샷) — /camping/ · /crowd-forecast/ · /rest-areas/ · /airport-guide/
 # --------------------------------------------------------------------------- #
-TRAVEL_UPDATED = "2026-12-26"
+TRAVEL_UPDATED = "2027-01-02"
 TRAVEL_HOLIDAYS_URL = "https://quicktool.kr/local/holidays/"
 TRAVEL_DIR = ROOT / "data" / "travel_live"
 TRAVEL_PAGES = [
